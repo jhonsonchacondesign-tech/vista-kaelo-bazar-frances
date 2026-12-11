@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Vista Kaelo · Eco-village</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: bohemian eco-village site. Linen pages, forest bands, arch-shaped frames taken from the logo, grain texture and slow motion. Single deliberate look (light linen + forest). */
+:root{
+  --forest:#2B3529; --moss:#454E43; --sage:#8E9B7E; --sand:#EDE3CF; --linen:#F6F0E4;
+  --clay:#B4673F; --sun:#D9A25B; --ink:#1F241E; --ink-2:#5C6157; --line:#DCD1BB;
+  --f-brand:"Marcellus","Trajan Pro",Georgia,serif;
+  --f-accent:"Cormorant Garamond",Georgia,serif;
+  --f-text:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--linen);color:var(--ink);font-family:var(--f-text);font-weight:300;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-brand);font-weight:400;line-height:1.1;margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:clamp(2.1rem,4.6vw,3.6rem)}
+h3{font-size:1.5rem}
+p{margin:0}
+em.acc{font-family:var(--f-accent);font-style:italic;font-weight:500;color:var(--clay);font-size:1.12em}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.kicker{font-size:.76rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--clay)}
+.lead{font-size:1.15rem;color:var(--ink-2);max-width:56ch}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font:500 .86rem var(--f-text);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:.95rem 1.6rem;border-radius:999px;border:1px solid currentColor;transition:background .3s,color .3s,transform .3s;cursor:pointer;background:transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:var(--clay);border-color:var(--clay);color:var(--linen)}
+.btn.solid:hover{background:#9c5533}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+section{padding-block:clamp(4.5rem,9vw,8rem)}
+.reveal{transform:translateY(28px);transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{transform:none;transition:none}*{animation:none!important}}
+
+/* Prototype ribbon */
+.proto{background:var(--ink);color:var(--sand);font-size:.8rem;letter-spacing:.04em;text-align:center;padding:.45rem 16px;position:relative;z-index:60}
+.proto a{color:var(--sun);margin-left:.6rem}
+
+/* Header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;transition:background .4s,box-shadow .4s}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.8rem}
+header.top.solid{background:rgba(43,53,41,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(237,227,207,.12)}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--sand)}
+.brand img{height:40px;width:auto}
+.brand span{font-family:var(--f-brand);font-size:1.25rem;letter-spacing:.06em}
+nav.main{display:flex;gap:1.15rem}
+nav.main a{color:var(--sand);text-decoration:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+nav.main a:hover{opacity:1;color:var(--sun)}
+header .btn{color:var(--sand);padding:.6rem 1.1rem;font-size:.74rem}
+@media (max-width:1100px){nav.main{display:none}}
+.brand span,.lng{white-space:nowrap}
+.lng{color:var(--sand);font-size:.78rem;letter-spacing:.14em}.lng a{text-decoration:none;opacity:.7}.lng a[aria-current]{opacity:1;color:var(--sun)}@media (max-width:520px){.lng{display:none}}
+
+/* Hero */
+.hero{position:relative;height:min(100vh,920px);min-height:560px;margin-top:-66px;color:var(--sand);overflow:hidden;background:var(--forest)}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 2.2s ease}
+.slides img.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,36,30,.45) 0%,rgba(31,36,30,.15) 35%,rgba(31,36,30,.72) 100%)}
+.hero .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.2rem;padding-top:66px}
+.hero .mark{width:min(150px,32vw);animation:rise 1.6s .2s both}
+.hero h1{font-size:clamp(3rem,9vw,7.2rem);animation:rise 1.6s .4s both}
+.hero .sub{font-size:clamp(1.05rem,2vw,1.3rem);max-width:40ch;opacity:.92;animation:rise 1.6s .6s both}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:.6rem;animation:rise 1.6s .8s both}
+.hero .ctas .btn:not(.solid){color:var(--sand)}
+@keyframes rise{from{transform:translateY(24px)}to{transform:none}}
+.hero .strip{position:absolute;z-index:2;left:0;right:0;bottom:1.4rem;display:flex;justify-content:center;gap:2rem;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85;flex-wrap:wrap;padding-inline:16px}
+.dots{position:absolute;z-index:3;right:max(20px,env(safe-area-inset-right,0px));bottom:4.2rem;display:flex;flex-direction:column;gap:.5rem}
+.dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--sand);background:transparent;padding:0;cursor:pointer}
+.dots button[aria-current="true"]{background:var(--sand)}
+
+/* Marquee */
+.marquee{background:var(--forest);color:var(--sand);overflow:hidden;padding-block:1.1rem;border-top:1px solid rgba(237,227,207,.15)}
+.marquee .track{display:flex;gap:3rem;width:max-content;animation:mq 40s linear infinite;font-family:var(--f-accent);font-style:italic;font-size:1.6rem;white-space:nowrap}
+.marquee span::after{content:"✦";font-style:normal;font-size:.8rem;color:var(--sun);margin-left:3rem;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Arch frames */
+.arch{border-radius:999px 999px 18px 18px;overflow:hidden;position:relative}
+.arch img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.arch:hover img{transform:scale(1.04)}
+
+/* Intro */
+.intro .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.intro .arch{aspect-ratio:3/4;max-width:460px;justify-self:end;width:100%}
+.intro h2{margin:.8rem 0 1.4rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.4rem;border-top:1px solid var(--line);padding-top:1.6rem}
+.stat b{display:block;font-family:var(--f-brand);font-weight:400;font-size:2.4rem;color:var(--forest);line-height:1}
+.stat span{font-size:.82rem;color:var(--ink-2);line-height:1.35;display:block;margin-top:.3rem}
+@media (max-width:820px){.intro .grid{grid-template-columns:1fr}.intro .arch{justify-self:center}.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* Film */
+.film{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:21/9;margin-top:clamp(3rem,6vw,5rem);background:var(--forest)}
+.film img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.film .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;color:var(--sand);text-align:center;padding:16px}
+.film .play i{width:78px;height:78px;border-radius:50%;border:1px solid var(--sand);display:grid;place-items:center;backdrop-filter:blur(4px);background:rgba(31,36,30,.25)}
+.film .play i::before{content:"";border-left:18px solid var(--sand);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.film small{letter-spacing:.24em;text-transform:uppercase;font-size:.75rem}
+@media (max-width:640px){.film{aspect-ratio:4/3}}
+
+/* Cabins */
+.cabins{background:var(--sand)}
+.cabins .head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap}
+.tabs button{font:500 .82rem var(--f-text);letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--forest);background:transparent;color:var(--forest);padding:.7rem 1.2rem;border-radius:999px;cursor:pointer;transition:all .3s}
+.tabs button[aria-selected="true"]{background:var(--forest);color:var(--sand)}
+.cabin{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(1.5rem,4vw,3.5rem)}
+.gallery .main{aspect-ratio:3/2;border-radius:18px;overflow:hidden;background:var(--line)}
+.gallery .main img{width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:.6rem}
+.thumbs button{padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:3/2;cursor:pointer;opacity:.65;transition:opacity .3s;background:var(--line)}
+.thumbs button[aria-current="true"],.thumbs button:hover{opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.spec{display:grid;gap:1.2rem;align-content:start}
+.spec h3{font-size:2.2rem}
+.spec .tag{font-family:var(--f-accent);font-style:italic;font-size:1.35rem;color:var(--clay)}
+.kv{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line)}
+.kv div{display:contents}
+.kv dt,.kv dd{padding:.6rem 0;border-bottom:1px solid var(--line);margin:0;font-size:.95rem}
+.kv dt{color:var(--ink-2)}
+.kv dd{text-align:right;font-variant-numeric:tabular-nums}
+.price{font-family:var(--f-brand);font-size:2rem;color:var(--forest)}
+.price small{display:block;font-family:var(--f-text);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.plan-btn{justify-self:start;color:var(--forest)}
+.plan{display:none;margin-top:1rem;background:#fff;border-radius:14px;padding:1rem}
+.plan.open{display:block}
+@media (max-width:900px){.cabin{grid-template-columns:1fr}}
+
+/* Interior band */
+.band{position:relative;min-height:min(80vh,720px);display:flex;align-items:flex-end;color:var(--sand);overflow:hidden}
+.band img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(31,36,30,.78),rgba(31,36,30,0) 60%)}
+.band .wrap{position:relative;z-index:2;padding-block:3.5rem;width:100%}
+.band blockquote{margin:0;font-family:var(--f-accent);font-style:italic;font-size:clamp(1.8rem,4vw,3.2rem);line-height:1.2;max-width:22ch}
+.band p{margin-top:1rem;max-width:52ch;opacity:.9}
+
+/* Amenities */
+.amen .head{display:grid;gap:1rem;max-width:720px;margin-bottom:3rem}
+.cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:thin}
+.card{scroll-snap-align:start;display:grid;gap:.9rem;align-content:start;min-width:0}
+.card .arch{aspect-ratio:4/5}
+.card h3{font-size:1.35rem}
+.card p{font-size:.95rem;color:var(--ink-2)}
+.planned{display:inline-block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);border:1px solid var(--sage);border-radius:999px;padding:.1rem .6rem;width:fit-content}
+
+/* Masterplan */
+.mp{background:var(--forest);color:var(--sand)}
+.mp .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.mp figure{margin:0;background:var(--linen);border-radius:18px;padding:clamp(.6rem,2vw,1.2rem)}
+.mp .lead{color:rgba(237,227,207,.8)}
+.legend{display:grid;gap:.7rem;margin-top:2rem}
+.legend div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(237,227,207,.2);padding-bottom:.6rem}
+.legend b{font-family:var(--f-brand);font-weight:400;font-size:1.4rem;color:var(--sun)}
+@media (max-width:900px){.mp .grid{grid-template-columns:1fr}}
+
+/* Life */
+.life .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:3rem}
+.place{border-top:1px solid var(--forest);padding-top:1.2rem;display:grid;gap:.4rem}
+.place b{font-family:var(--f-brand);font-weight:400;font-size:2.6rem;color:var(--clay);line-height:1}
+.place b small{font-size:1rem;color:var(--ink-2);margin-left:.3rem}
+.place h3{font-size:1.25rem}
+.place p{font-size:.92rem;color:var(--ink-2)}
+@media (max-width:900px){.life .grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.life .grid{grid-template-columns:1fr}}
+
+/* Pricing */
+.pricing{background:var(--sand)}
+.pricing .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);margin-top:3rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:.75rem .4rem;border-bottom:1px solid var(--line)}
+th{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);font-weight:500}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.steps{display:grid;gap:.9rem}
+.stepbar{display:flex;height:54px;border-radius:12px;overflow:hidden;gap:3px}
+.stepbar span{display:flex;align-items:center;justify-content:center;color:var(--linen);font-size:.85rem;font-weight:500}
+.calc{background:var(--linen);border-radius:18px;padding:1.4rem;display:grid;gap:1rem}
+.calc label{display:grid;gap:.35rem;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B4673F' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right .9rem center;padding-right:2.4rem!important}
+select,input,textarea{font:400 1rem var(--f-text);color:var(--ink);border:1px solid var(--line);border-radius:10px;background-color:#fff;padding:.75rem .9rem;width:100%}
+.calc ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.calc li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--line);padding-bottom:.45rem;font-size:.95rem}
+.calc li b{font-variant-numeric:tabular-nums;font-weight:500}
+@media (max-width:900px){.pricing .grid{grid-template-columns:1fr}}
+
+/* Trust */
+.trust .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;margin-top:3rem}
+.tcard{background:#fff;border-radius:18px;padding:1.6rem;display:grid;gap:.8rem;align-content:start;box-shadow:0 1px 0 var(--line)}
+.tcard svg{width:42px;height:42px;stroke:var(--clay);fill:none;stroke-width:1.4}
+.tcard h3{font-size:1.3rem}
+.tcard p{font-size:.93rem;color:var(--ink-2)}
+.tcard a{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);text-decoration:none;font-weight:500}
+@media (max-width:1000px){.trust .grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.trust .grid{grid-template-columns:1fr}}
+
+/* Timeline */
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem;position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:1px dashed var(--sage)}
+.ti{position:relative;padding-top:2rem;display:grid;gap:.3rem}
+.ti::before{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--linen);border:2px solid var(--clay)}
+.ti b{font-family:var(--f-brand);font-weight:400;font-size:1.6rem;color:var(--forest)}
+.ti p{font-size:.93rem;color:var(--ink-2)}
+@media (max-width:700px){.timeline{grid-template-columns:1fr}.timeline::before{display:none}}
+
+/* FAQ */
+.faq{max-width:860px;margin-top:2.4rem;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:1.2rem 0;display:flex;justify-content:space-between;gap:1rem;font-family:var(--f-brand);font-size:1.25rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--clay);font-family:var(--f-text)}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding:0 0 1.3rem;color:var(--ink-2);max-width:68ch}
+
+/* Visit */
+.visit{background:var(--forest);color:var(--sand);position:relative;overflow:hidden}
+.visit .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.visit .lead{color:rgba(237,227,207,.82)}
+.visit form{background:var(--linen);color:var(--ink);border-radius:20px;padding:clamp(1.2rem,3vw,2rem);display:grid;gap:.9rem}
+.visit form .two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.visit label{display:grid;gap:.3rem;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.contact{margin-top:2rem;display:grid;gap:.4rem;font-size:1.05rem}
+.contact b{font-weight:500;color:var(--sun);letter-spacing:.06em}
+.thanks{display:none;background:var(--sand);border-radius:12px;padding:1rem;font-size:.95rem}
+.thanks.show{display:block}
+@media (max-width:900px){.visit .grid,.visit form .two{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:rgba(237,227,207,.75);font-size:.82rem;padding-block:3rem}
+footer .wrap{display:grid;gap:1.4rem}
+footer .brand img{height:56px}
+footer p{max-width:90ch}
+
+/* Programa Resort (opción de inversión) */
+.invest{background:var(--forest);color:var(--sand)}
+.invest .lead{color:rgba(237,227,207,.82)}
+.invest .head{display:grid;gap:1rem;max-width:760px}
+.invest .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem;counter-reset:f}
+.invest .flow div{border-top:1px solid rgba(237,227,207,.3);padding-top:1.1rem;display:grid;gap:.4rem;counter-increment:f}
+.invest .flow div::before{content:counter(f,decimal-leading-zero);font-family:var(--f-accent);font-style:italic;font-size:1.6rem;color:var(--sun)}
+.invest .flow h3{font-size:1.25rem}
+.invest .flow p{font-size:.93rem;color:rgba(237,227,207,.78)}
+.invest .modes{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:3rem}
+.invest .mode{background:rgba(237,227,207,.07);border:1px solid rgba(237,227,207,.18);border-radius:20px;padding:clamp(1.2rem,3vw,2rem);display:grid;gap:.9rem;align-content:start}
+.invest .mode .pct{font-family:var(--f-brand);font-size:clamp(3rem,6vw,4.4rem);line-height:1;color:var(--sun)}
+.invest .mode .pct small{font-family:var(--f-text);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(237,227,207,.75);display:block;margin-top:.4rem}
+.invest .mode h3{font-size:1.6rem}
+.invest .mode ul{margin:0;padding-left:1.1rem;display:grid;gap:.35rem;font-size:.94rem;color:rgba(237,227,207,.85)}
+.invest .split{display:flex;height:48px;border-radius:12px;overflow:hidden;gap:3px;margin-top:.4rem}
+.invest .split span{display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:500;color:var(--forest);white-space:nowrap;overflow:hidden}
+.invest .net{margin-top:3rem;display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.invest .net ul{margin:0;padding-left:1.1rem;display:grid;gap:.4rem;font-size:.95rem;color:rgba(237,227,207,.85)}
+.invest .fine{margin-top:2.4rem;font-size:.8rem;color:rgba(237,227,207,.65);max-width:96ch}
+@media (max-width:900px){.invest .flow{grid-template-columns:1fr 1fr}.invest .modes,.invest .net{grid-template-columns:1fr}}
+@media (max-width:520px){.invest .flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="proto">Ejemplo de sitio web para Vista Kaelo · Contenido ilustrativo, no publicado<a href="../kaelo-en.html">← Back to the report</a></div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Vista Kaelo, inicio"><img src="img/logo.png" alt="" width="61" height="40"><span>Vista Kaelo</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="#cabins">Cabins</a><a href="#amenities">Amenities</a><a href="#location">Location</a><a href="#pricing">Pricing</a><a href="#invest">Invest</a><a href="#trust">Trust</a><a href="#faq">FAQ</a>
+    </nav>
+    <span class="lng"><a href="index.html" aria-current="page" lang="en">EN</a> · <a href="es.html" lang="es">ES</a></span>
+    <a class="btn" href="#visit">Book a visit</a>
+  </div>
+</header>
+
+<section class="hero" id="inicio" aria-label="Vista Kaelo">
+  <div class="slides" aria-hidden="true">
+    <img src="img/aerial.jpg" alt="" class="on">
+    <img src="img/c-exterior.jpg" alt="">
+    <img src="img/b1-exterior.jpg" alt="">
+    <img src="img/am-club.jpg" alt="">
+  </div>
+  <div class="inner wrap">
+    <img class="mark" src="img/logo.png" alt="Vista Kaelo">
+    <h1>One of fifty.</h1>
+    <p class="sub">Fifty private cabins on a Pacific hillside in the Azuero Peninsula, Panama. The view is the first thing you buy. Being one of only fifty is the second.</p>
+    <div class="ctas"><a class="btn solid" href="#visit">Book a sunset visit</a><a class="btn" href="#cabins">Explore the cabins</a></div>
+  </div>
+  <div class="dots" role="group" aria-label="Slides"><button aria-current="true" aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button><button aria-label="Slide 4"></button></div>
+  <div class="strip"><span>Pre-sale from US$207,185</span><span>Cañas · Tonosí · Los Santos</span><span>Eco-village</span></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Surf at Playa Venao</span><span>Yoga at dawn</span><span>Sunsets over the Pacific</span><span>Fifty neighbors</span><span>Slow mornings</span><span>Whales off Isla Iguana</span>
+  <span>Surf at Playa Venao</span><span>Yoga at dawn</span><span>Sunsets over the Pacific</span><span>Fifty neighbors</span><span>Slow mornings</span><span>Whales off Isla Iguana</span>
+</div></div>
+
+<section class="intro" id="idea">
+  <div class="wrap">
+    <div class="grid">
+      <div class="reveal">
+        <p class="kicker">The idea</p>
+        <h2>A small community, <em class="acc">built with care</em></h2>
+        <p class="lead">Cabins open to the landscape, a clubhouse with an infinity pool, a wellness room and a community garden. Quiet luxury: space, silence, the view and time for yourself, fifteen minutes from the waves of Venao.</p>
+        <div class="stats">
+          <div class="stat"><b>4</b><span>minutes to Playa Raya</span></div>
+          <div class="stat"><b>15</b><span>minutes to Playa Venao</span></div>
+          <div class="stat"><b>30</b><span>minutes to Pedasí: shops, services, airport</span></div>
+          <div class="stat"><b>6 h</b><span>by road from Panama City</span></div>
+        </div>
+      </div>
+      <div class="arch reveal" data-parallax="0.06"><img src="img/c-exterior.jpg" alt="Type C cabin at sunset with its open terrace" loading="lazy"></div>
+    </div>
+    <div class="film reveal">
+      <img src="img/aerial.jpg" alt="Aerial view of the hills of Azuero toward the Pacific" loading="lazy">
+      <div class="play"><i aria-hidden="true"></i><small>Drone film of the land · coming soon</small><span>Space reserved for the real-view video from each terrace</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cabins" id="cabins">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">The cabins</p><h2>Three types, <em class="acc">one design language</em></h2></div>
+      <div class="tabs" role="tablist" aria-label="Cabin types">
+        <button role="tab" id="tab-a" aria-selected="false" data-t="a">Type A · 1 bed</button>
+        <button role="tab" id="tab-b" aria-selected="true" data-t="b">Type B · 2 beds</button>
+        <button role="tab" id="tab-c" aria-selected="false" data-t="c">Type C · 3 beds</button>
+      </div>
+    </div>
+    <div class="cabin" role="tabpanel" aria-live="polite">
+      <div class="gallery">
+        <div class="main"><img id="g-main" src="img/b1-exterior.jpg" alt=""></div>
+        <div class="thumbs" id="g-thumbs"></div>
+      </div>
+      <div class="spec">
+        <p class="tag" id="c-tag"></p>
+        <h3 id="c-name"></h3>
+        <p id="c-desc" style="color:var(--ink-2)"></p>
+        <dl class="kv" id="c-kv"></dl>
+        <p class="price" id="c-price"></p>
+        <button class="btn plan-btn" id="plan-btn" aria-expanded="false" aria-controls="plan">See the floor plan</button>
+        <div class="plan" id="plan"><img id="plan-img" src="img/plan-b1.jpg" alt="" loading="lazy"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-label="Interiors">
+  <img src="img/c-living.jpg" alt="Open kitchen, dining and living area of the Type C cabin facing the terrace" loading="lazy" data-parallax="0.12">
+  <div class="wrap reveal">
+    <blockquote>Open spaces that frame the view.</blockquote>
+    <p>Natural wood and stone tones, large openings to the terrace and an optional turnkey furniture package for every cabin.</p>
+  </div>
+</section>
+
+<section class="amen" id="amenities">
+  <div class="wrap">
+    <div class="head reveal"><p class="kicker">Planned amenities</p><h2>Wellness, slow mornings and <em class="acc">long evenings</em></h2><p class="lead">Shared spaces designed for fifty neighbors. All amenities are planned and subject to final design.</p></div>
+    <div class="cards">
+      <article class="card"><div class="arch"><img src="img/am-club.jpg" alt="Clubhouse with infinity pool" loading="lazy"></div><span class="planned">Planned</span><h3>Clubhouse &amp; infinity pool</h3><p>A 45 m² pool with deck, covered terrace, BBQ and shared kitchen: about 185 m² in total.</p></article>
+      <article class="card"><div class="arch"><img src="img/am-wellness.jpg" alt="Wellness and yoga room" loading="lazy"></div><span class="planned">Planned</span><h3>Wellness &amp; yoga</h3><p>A 78 m² room for yoga and art, a massage room and a reception lounge: about 127 m².</p></article>
+      <article class="card"><div class="arch"><img src="img/am-garden.jpg" alt="Community vegetable garden" loading="lazy"></div><span class="planned">Planned</span><h3>Community garden</h3><p>A vegetable garden shared by the village, with landscaped parks around it.</p></article>
+      <article class="card"><div class="arch"><img src="img/am-reception.jpg" alt="Reception building" loading="lazy"></div><span class="planned">Planned</span><h3>Reception</h3><p>Arrival, concierge and guest parking for owners and visitors.</p></article>
+      <article class="card"><div class="arch"><img src="img/am-gate.jpg" alt="Entrance gatehouse" loading="lazy"></div><span class="planned">Planned</span><h3>Gatehouse</h3><p>A discreet controlled entrance for a private community.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="mp" id="location">
+  <div class="wrap grid">
+    <div class="reveal">
+      <p class="kicker" style="color:var(--sun)">The masterplan</p>
+      <h2>Fifty cabins on <em class="acc" style="color:var(--sun)">one hillside</em></h2>
+      <p class="lead" style="margin-top:1.2rem">Low density, every cabin oriented to the landscape. Ask us for live availability and the best positions for the view.</p>
+      <div class="legend">
+        <div><span>Type A · 1 bedroom</span><b>20</b></div>
+        <div><span>Type B · 2 bedrooms</span><b>20</b></div>
+        <div><span>Type C · 3 bedrooms</span><b>10</b></div>
+      </div>
+    </div>
+    <figure class="reveal"><img src="img/masterplan.jpg" alt="Masterplan of Vista Kaelo with 50 cabins" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="life">
+  <div class="wrap">
+    <div class="reveal"><p class="kicker">Life around</p><h2>Azuero's Pacific coast, <em class="acc">within reach</em></h2></div>
+    <div class="grid">
+      <div class="place reveal"><b>4<small>min</small></b><h3>Playa Raya</h3><p>The closest beach, quiet and wild.</p></div>
+      <div class="place reveal"><b>15<small>min</small></b><h3>Playa Venao</h3><p>One of Panama's best-known surf breaks, with cafés, yoga studios and a young international community.</p></div>
+      <div class="place reveal"><b>30<small>min</small></b><h3>Pedasí</h3><p>Town services, shops and daily flights that connect the area with Panama City.</p></div>
+      <div class="place reveal"><b>✦</b><h3>Isla Iguana</h3><p>A wildlife refuge with snorkeling, and humpback whales off the coast in season.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="reveal"><p class="kicker">Pre-sale pricing</p><h2>Pay as the project <em class="acc">is built</em></h2></div>
+    <div class="grid">
+      <div class="reveal">
+        <table>
+          <thead><tr><th>Cabin</th><th class="r">Area</th><th class="r">Pre-sale price</th></tr></thead>
+          <tbody>
+            <tr><td>A1 · 1 bed / 1 bath</td><td class="r">75.34 m²</td><td class="r">US$207,185</td></tr>
+            <tr><td>A2 · 1 bed / 1 bath</td><td class="r">78.54 m²</td><td class="r">US$215,985</td></tr>
+            <tr><td>B1 · 2 bed / 2 bath</td><td class="r">93.26 m²</td><td class="r">US$256,465</td></tr>
+            <tr><td>B2 · 2 bed / 2 bath</td><td class="r">96.46 m²</td><td class="r">US$265,265</td></tr>
+            <tr><td>C · 3 bed / 3 bath</td><td class="r">100.65 m²</td><td class="r">US$276,788</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:1rem;font-size:.85rem;color:var(--ink-2)">Prices rise as each sales phase sells out. Prices depend on location, typology, availability and the final approved price list. Furniture package optional. Not a binding offer.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="stepbar" aria-label="Payment plan: 10% at signing, 10% at construction start, 10% six months later, 70% at delivery">
+          <span style="flex:10;background:var(--clay)">10%</span><span style="flex:10;background:var(--sun)">10%</span><span style="flex:10;background:var(--sage)">10%</span><span style="flex:70;background:var(--forest)">70% at delivery</span>
+        </div>
+        <p style="font-size:.88rem;color:var(--ink-2)">10% at signing · 10% at construction start (estimated Q3 2028) · 10% six months later · 70% at delivery (estimated Q3 2030).</p>
+        <form class="calc" onsubmit="return false" aria-label="Payment calculator">
+          <label for="calc-unit">Choose your cabin
+            <select id="calc-unit">
+              <option value="207185">A1 · US$207,185</option><option value="215985">A2 · US$215,985</option>
+              <option value="256465" selected>B1 · US$256,465</option><option value="265265">B2 · US$265,265</option>
+              <option value="276788">C · US$276,788</option>
+            </select>
+          </label>
+          <ul id="calc-out"></ul>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="invest" id="invest">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker" style="color:var(--sun)">Investment option · Kaelo Resort Program</p>
+      <h2>Your cabin works <em class="acc" style="color:var(--sun)">while you're away</em></h2>
+      <p class="lead">When your cabin is delivered, you can choose to add it to the resort rental program. Vista Kaelo's management offers it as resort lodging while you're not using it, takes care of everything, and you receive a share of the net rental income your own cabin earns.</p>
+    </div>
+    <div class="flow">
+      <div class="reveal"><h3>Enroll</h3><p>Sign a management agreement for your cabin, with the standard Kaelo furniture package. It's optional, and you can leave with 90 days' notice.</p></div>
+      <div class="reveal"><h3>The resort rents it</h3><p>Bookings, channels, front desk, housekeeping, laundry and maintenance, all to resort standard.</p></div>
+      <div class="reveal"><h3>You enjoy it</h3><p>Block your dates in the owner calendar. Your home stays yours, whenever you want it.</p></div>
+      <div class="reveal"><h3>Receive your share</h3><p>Monthly payout with a statement: nights sold, rates, expenses and your share.</p></div>
+    </div>
+    <div class="modes">
+      <article class="mode reveal">
+        <div class="pct">60%<small>of net rental income to the owner</small></div>
+        <h3>Resort mode</h3>
+        <ul>
+          <li>Your cabin is available to guests all year.</li>
+          <li>Up to 30 owner nights a year, 10 of them in high season (December to April).</li>
+          <li>Ideal if you visit Azuero a few weeks a year.</li>
+        </ul>
+        <div class="split" aria-label="Net income split: 60% owner, 40% resort operation"><span style="flex:60;background:var(--sun)">60% owner</span><span style="flex:40;background:var(--sage)">40% operation</span></div>
+      </article>
+      <article class="mode reveal">
+        <div class="pct">50%<small>of net rental income to the owner</small></div>
+        <h3>Flexible mode</h3>
+        <ul>
+          <li>Use your cabin whenever you like, with 30 days' notice and around confirmed bookings.</li>
+          <li>The resort rents it on the dates you leave open.</li>
+          <li>Ideal if you spend the dry season in Panama.</li>
+        </ul>
+        <div class="split" aria-label="Net income split: 50% owner, 50% resort operation"><span style="flex:50;background:var(--sun)">50% owner</span><span style="flex:50;background:var(--sage)">50% operation</span></div>
+      </article>
+    </div>
+    <div class="net">
+      <div class="reveal">
+        <h3 style="font-size:1.4rem;margin-bottom:.8rem">What is net rental income?</h3>
+        <p style="color:rgba(237,227,207,.82);font-size:.97rem">It's what your cabin earns from nights sold, minus booking platform commissions, housekeeping and laundry, guest supplies and services, maintenance, the community (HOA) fee and insurance. Your percentage is calculated on that amount.</p>
+      </div>
+      <div class="reveal">
+        <h3 style="font-size:1.4rem;margin-bottom:.8rem">What the program includes</h3>
+        <ul>
+          <li>Listing on the main booking platforms plus the resort's direct sales</li>
+          <li>Front desk, concierge and guest care</li>
+          <li>Housekeeping, laundry and hotel supplies</li>
+          <li>Preventive maintenance and reports on your cabin's condition</li>
+          <li>Monthly statement and access to your calendar</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine reveal">Optional program in design, available from cabin delivery (estimated Q3 2030). Subject to the appointment of an operator, short-term rental licenses, the condominium (PH) regulations and legal and tax review. Occupancy, rates and income are not guaranteed: rental income depends on demand, season and the state of the destination. Percentages are a proposal and are confirmed in the management agreement.</p>
+  </div>
+</section>
+
+<section class="trust" id="trust">
+  <div class="wrap">
+    <div class="reveal"><p class="kicker">Trust center</p><h2>Answers before <em class="acc">you ask</em></h2><p class="lead" style="margin-top:1rem">Built for the reality of Azuero. Every statement here is backed by a document you can request.</p></div>
+    <div class="grid">
+      <article class="tcard reveal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36M10 42V20l14-10 14 10v22M18 42V28h12v14"/><path d="M4 22l20-15 20 15"/></svg><h3>Structure</h3><p>Designed under Panama's structural code for Azuero's seismic zone, with an independent engineering review.</p><a href="#visit">Request the technical file →</a></article>
+      <article class="tcard reveal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-6 9-12 15-12 22a12 12 0 0024 0c0-7-6-13-12-22z"/><path d="M18 30a6 6 0 006 6"/></svg><h3>Water</h3><p>An on-site water plan: well, rainwater capture, a reserve tank and solar-backed pumping.</p><a href="#visit">Request the water plan →</a></article>
+      <article class="tcard reveal"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h18l8 8v28H12z"/><path d="M30 6v8h8M18 24h14M18 30h14M18 36h8"/></svg><h3>Legal &amp; title</h3><p>Promissory purchase agreement in English and Spanish. Condominium regime (PH) in process.</p><a href="#visit">Request the agreement →</a></article>
+      <article class="tcard reveal"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36"/></svg><h3>Living in Panama</h3><p>The Pensionado visa and, for selected cabins from US$300,000, the Qualified Investor program. Confirm your case with an attorney.</p><a href="#faq">Read the FAQ →</a></article>
+    </div>
+    <div class="timeline">
+      <div class="ti reveal"><b>2026–2027</b><p>Permits, studies and first sales. Condominium regime in process.</p></div>
+      <div class="ti reveal"><b>Q3 2028</b><p>Estimated start of construction.</p></div>
+      <div class="ti reveal"><b>Q3 2030</b><p>Estimated delivery of the cabins.</p></div>
+    </div>
+    <p style="margin-top:2.4rem;font-size:.8rem;color:var(--ink-2)">All dates are estimates and may change with permitting and construction progress.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="reveal"><p class="kicker">FAQ</p><h2>Good questions</h2></div>
+    <div class="faq">
+      <details><summary>Can foreigners buy property in Panama?</summary><p>Yes. Foreign buyers can own titled property in Panama. Vista Kaelo's agreements are available in English and Spanish, and we recommend reviewing them with your own attorney.</p></details>
+      <details><summary>How do I reserve a cabin?</summary><p>Choose your cabin, sign the reservation form and pay 10% of the price, which is credited to the total. The promissory purchase agreement follows.</p></details>
+      <details><summary>When will my cabin be ready?</summary><p>Construction is estimated to start in Q3 2028 and delivery in Q3 2030. Owners receive regular construction updates.</p></details>
+      <details><summary>What about the October 2026 earthquake?</summary><p>The cabins are designed under Panama's structural code for the seismic zone of Azuero, with an independent review. You can request the technical file.</p></details>
+      <details><summary>Where does the water come from?</summary><p>The project has its own water plan, combining a well, rainwater capture, storage and solar-backed pumping. Ask for the water plan document.</p></details>
+      <details><summary>Is there a maintenance fee?</summary><p>The community maintenance fee is still being defined and will be shared before you sign.</p></details>
+      <details><summary>Can I rent out my cabin when I'm not using it?</summary><p>Yes, through the optional Kaelo Resort Program. The resort's management rents it as lodging while you're away and you receive 50% to 60% of the net rental income, depending on the mode. It's a share of what your cabin earns, not a guaranteed return. The program starts at delivery and is governed by a management agreement.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap grid">
+    <div class="reveal">
+      <p class="kicker" style="color:var(--sun)">Visit</p>
+      <h2>Come for the <em class="acc" style="color:var(--sun)">sunset</em></h2>
+      <p class="lead" style="margin-top:1.2rem">Walk the land at golden hour or join a guided video call from anywhere in the world. We'll show you the cabin, the view and every document.</p>
+      <div class="contact">
+        <span>WhatsApp <b>+507 6909-2842</b></span>
+        <span>Email <b>info@makayapanama.com</b></span>
+        <span style="font-size:.9rem;opacity:.75">Makaya, master broker of Vista Kaelo</span>
+      </div>
+    </div>
+    <form id="visit-form" class="reveal" novalidate>
+      <div class="two">
+        <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="two">
+        <label for="f-phone">WhatsApp<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+        <label for="f-type">Interested in<select id="f-type" name="type"><option>Type A · 1 bed</option><option selected>Type B · 2 beds</option><option>Type C · 3 beds</option><option>Not sure yet</option></select></label>
+      </div>
+      <label for="f-visit">I'd like to<select id="f-visit" name="visit"><option>Visit the land at sunset</option><option>Have a video call</option><option>Receive the price list</option><option>Learn about the Kaelo Resort Program</option></select></label>
+      <label for="f-msg">Message<textarea id="f-msg" name="message" rows="3"></textarea></label>
+      <button class="btn solid" type="submit">Request my visit</button>
+      <p class="thanks" id="thanks" role="status">Thank you. In the live site this request goes straight to the sales CRM and you get a reply on WhatsApp within 15 minutes during business hours. (Prototype: nothing was sent.)</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/logo.png" alt="Vista Kaelo"></a>
+    <p>Vista Kaelo · Cañas, Tonosí, Los Santos, Panama. A project by Dekel Holdings. Renders, plans and amenities are illustrative and subject to final design. Amenities are planned. Construction and delivery dates are estimates. Prices depend on unit location, typology, availability and the final approved price list. This website is not a binding offer, makes no promise of returns and does not guarantee rental income. The Kaelo Resort Program is optional and subject to an operator, licenses, condominium (PH) regulations and legal and tax review.</p>
+    <p style="opacity:.6">Prototype prepared for the Vista Kaelo consulting report, December 2026.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Header background on scroll
+  var hdr=document.getElementById('top');
+  function onScroll(){ hdr.classList.toggle('solid', window.scrollY>40); parallax(); }
+  // Hero slideshow
+  var slides=[].slice.call(document.querySelectorAll('.slides img')), dots=[].slice.call(document.querySelectorAll('.dots button')), cur=0, timer;
+  function show(i){ slides[cur].classList.remove('on'); dots[cur].removeAttribute('aria-current'); cur=i; void slides[cur].offsetWidth; slides[cur].classList.add('on'); dots[cur].setAttribute('aria-current','true'); }
+  function next(){ show((cur+1)%slides.length); }
+  dots.forEach(function(d,i){ d.addEventListener('click',function(){ show(i); clearInterval(timer); if(!reduce) timer=setInterval(next,7000); }); });
+  if(!reduce) timer=setInterval(next,7000);
+  // Reveal (content is visible at rest; only a small rise)
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else { document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); }); }
+  // Parallax
+  var px=[].slice.call(document.querySelectorAll('[data-parallax]'));
+  function parallax(){ if(reduce) return; px.forEach(function(el){ var r=el.getBoundingClientRect(), k=parseFloat(el.dataset.parallax); var t=Math.max(-50,Math.min(50,(r.top+r.height/2-window.innerHeight/2)*-k)); var target=el.tagName==='IMG'?el:el.querySelector('img'); if(target) target.style.transform='translateY('+t.toFixed(1)+'px)'+(el.tagName==='IMG'?'':' scale(1.08)'); }); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // Cabins
+  var data={
+    a:{tag:'For one or two',name:'Type A',desc:'One bedroom, one bath and a generous terrace. Two variants: A1 with front terrace and A2 with a side terrace that wraps the bedroom.',kv:[['Bedrooms / baths','1 / 1'],['Total area','75.34–78.54 m²'],['A1 closed + terrace','57.54 + 17.80 m²'],['Cabins','20']],price:'US$207,185',plan:'img/plan-a1.jpg',imgs:[['a1-exterior','Type A1 cabin with terrace'],['a1-bedroom','Type A1 bedroom facing the garden'],['a2-terrace','Type A2 side terrace by the bedroom'],['a1-bath','Type A bathroom']]},
+    b:{tag:'For family weekends',name:'Type B',desc:'Two bedrooms and two baths around an open living, dining and kitchen space that opens to the terrace and the view.',kv:[['Bedrooms / baths','2 / 2'],['Total area','93.26–96.46 m²'],['Closed area','75.46 m²'],['Terrace','17.80–21.00 m²'],['Cabins','20']],price:'US$256,465',plan:'img/plan-b1.jpg',imgs:[['b1-exterior','Type B1 cabin at sunset'],['b1-living','Type B1 open living area'],['b1-bedroom','Type B1 bedroom with tropical views'],['b2-exterior','Type B2 cabin with side terrace']]},
+    c:{tag:'The most spacious',name:'Type C',desc:'Three bedrooms and three baths, the largest home in the village and only ten of them.',kv:[['Bedrooms / baths','3 / 3'],['Total area','100.65 m²'],['Closed area','86.45 m²'],['Terrace','14.20 m²'],['Cabins','10']],price:'US$276,788',plan:'img/plan-c1.jpg',imgs:[['c-exterior','Type C cabin at sunset'],['c-living','Type C kitchen, dining and living'],['c-bedroom','Type C bedroom at sunset'],['c-bath','Type C ensuite bathroom']]}
+  };
+  var main=document.getElementById('g-main'), thumbs=document.getElementById('g-thumbs');
+  function setMain(src,alt){ main.style.opacity=0; setTimeout(function(){ main.src=src; main.alt=alt; main.style.opacity=1; },180); }
+  function render(k){
+    var d=data[k];
+    document.querySelectorAll('.tabs button').forEach(function(b){ b.setAttribute('aria-selected', b.dataset.t===k); });
+    document.getElementById('c-tag').textContent=d.tag;
+    document.getElementById('c-name').textContent=d.name;
+    document.getElementById('c-desc').textContent=d.desc;
+    document.getElementById('c-kv').innerHTML=d.kv.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';}).join('');
+    document.getElementById('c-price').innerHTML='<small>Pre-sale from</small>'+d.price;
+    var pi=document.getElementById('plan-img'); pi.src=d.plan; pi.alt=d.name+' floor plan';
+    thumbs.innerHTML='';
+    d.imgs.forEach(function(im,i){ var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',im[1]); if(i===0) b.setAttribute('aria-current','true');
+      b.innerHTML='<img src="img/'+im[0]+'.jpg" alt="" loading="lazy">';
+      b.addEventListener('click',function(){ thumbs.querySelectorAll('button').forEach(function(x){x.removeAttribute('aria-current');}); b.setAttribute('aria-current','true'); setMain('img/'+im[0]+'.jpg',im[1]); });
+      thumbs.appendChild(b); });
+    setMain('img/'+d.imgs[0][0]+'.jpg',d.imgs[0][1]);
+  }
+  document.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click',function(){ render(b.dataset.t); }); });
+  var pb=document.getElementById('plan-btn'), plan=document.getElementById('plan');
+  pb.addEventListener('click',function(){ var o=plan.classList.toggle('open'); pb.setAttribute('aria-expanded',o); pb.textContent=o?'Hide the floor plan':'See the floor plan'; });
+  render('b');
+
+  // Payment calculator
+  var f=function(n){ return 'US$'+Math.round(n).toLocaleString('en-US'); };
+  function calc(){ var p=+document.getElementById('calc-unit').value;
+    document.getElementById('calc-out').innerHTML=[['At signing (10%)',p*.1],['Construction start (10%)',p*.1],['Six months later (10%)',p*.1],['At delivery (70%)',p*.7]].map(function(r){return '<li><span>'+r[0]+'</span><b>'+f(r[1])+'</b></li>';}).join(''); }
+  document.getElementById('calc-unit').addEventListener('input',calc); calc();
+
+  // Visit form (prototype)
+  document.getElementById('visit-form').addEventListener('submit',function(e){ e.preventDefault(); document.getElementById('thanks').classList.add('show'); });
+})();
+</script>
+</body>
+</html>
