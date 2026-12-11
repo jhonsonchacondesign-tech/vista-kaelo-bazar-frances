@@ -1,0 +1,863 @@
+<meta charset="utf-8">
+<title>Informe Vista Kaelo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: informe editorial de una columna con capítulos por fase; banda de imagen a sangre, índice fijo, tablas y barras como piezas de lectura. Mediterráneo cálido: cal, terracota, ocre, olivo y azul Pacífico. */
+:root{
+  --cal:#F2E9DC;        /* fondo: pared encalada al sol */
+  --cal-2:#E8DCC9;      /* superficie */
+  --ink:#2A2420;        /* texto */
+  --ink-2:#6B5F55;      /* texto secundario */
+  --terracota:#A9502C;  /* acento */
+  --ocre:#C08A35;
+  --olivo:#5F6A3A;
+  --mar:#1E4E63;
+  --linea:#D6C7B1;
+  --ok:#4E7A3C; --warn:#B7802A; --bad:#A83C2A;
+  --on-dark:#F7F0E6;
+  --f-display:"Fraunces", "Iowan Old Style", Georgia, serif;
+  --f-text:"Figtree", "Segoe UI", system-ui, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --cal:#1C1916;--cal-2:#26211D;--ink:#EFE6DA;--ink-2:#B3A596;--terracota:#E08A63;--ocre:#D9A659;--olivo:#A3AE74;--mar:#7FB3C9;--linea:#3A332D;--ok:#8CBF73;--warn:#E0AE5A;--bad:#E57B66;--on-dark:#F7F0E6;color-scheme:dark}}
+:root[data-theme="dark"]{--cal:#1C1916;--cal-2:#26211D;--ink:#EFE6DA;--ink-2:#B3A596;--terracota:#E08A63;--ocre:#D9A659;--olivo:#A3AE74;--mar:#7FB3C9;--linea:#3A332D;--ok:#8CBF73;--warn:#E0AE5A;--bad:#E57B66;--on-dark:#F7F0E6;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--cal);color:var(--ink);font-family:var(--f-text);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--cal)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.prose{max-width:68ch}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;text-wrap:balance;line-height:1.12;margin:0}
+h2{font-size:clamp(2rem,4.2vw,3rem);letter-spacing:-.01em}
+h3{font-size:1.4rem;font-weight:600}
+p{margin:0}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--terracota)}
+.muted{color:var(--ink-2)}
+.num{font-variant-numeric:tabular-nums}
+a{color:var(--mar)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--terracota);outline-offset:3px}
+
+/* Hero: imagen a sangre */
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:var(--on-dark);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,20,14,.05) 30%,rgba(28,20,14,.78) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-block:3.5rem;width:100%}
+.hero .eyebrow{color:#F0C9A0}
+.hero h1{font-size:clamp(3.4rem,11vw,8.5rem);font-weight:300;letter-spacing:-.025em;margin:.4rem 0 .6rem}
+.hero .sub{font-size:clamp(1.1rem,2.2vw,1.45rem);max-width:40ch;font-family:var(--f-display);font-weight:300}
+.hero .meta{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1.6rem;font-size:.9rem;opacity:.92}
+.cap{font-size:.75rem;color:var(--ink-2);margin-top:.5rem}
+.hero .cap{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:12px;color:#F0E2CF;opacity:.8;z-index:1;margin:0}
+
+/* Índice */
+.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--cal);border-bottom:1px solid var(--linea)}
+.toc .wrap{display:flex;gap:1.3rem;overflow-x:auto;padding-block:.75rem;scrollbar-width:none}
+.toc a{white-space:nowrap;text-decoration:none;color:var(--ink-2);font-size:.88rem;font-weight:500}
+.toc a:hover{color:var(--terracota)}
+
+section{padding-block:clamp(3.5rem,7vw,6rem);border-bottom:1px solid var(--linea)}
+.head{display:grid;gap:.8rem;margin-bottom:2.4rem}
+.lead{font-size:1.18rem;max-width:62ch}
+.stack{display:grid;gap:2.4rem}
+
+/* Veredicto */
+.verdict{font-family:var(--f-display);font-size:clamp(1.6rem,3.4vw,2.5rem);font-weight:300;line-height:1.25;max-width:30ch;text-wrap:balance}
+.verdict em{font-style:normal;color:var(--terracota)}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--linea);border:1px solid var(--linea);margin-top:2.6rem}
+.fig{background:var(--cal);padding:1.3rem 1.2rem;display:grid;gap:.25rem;align-content:start}
+.fig b{font-family:var(--f-display);font-weight:400;font-size:2.1rem;line-height:1;color:var(--mar)}
+.fig span{font-size:.88rem;color:var(--ink-2)}
+
+/* Método */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;counter-reset:s}
+.step{border-top:3px solid var(--ocre);padding-top:.8rem;display:grid;gap:.3rem}
+.step small{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ocre)}
+.step b{font-family:var(--f-display);font-weight:600;font-size:1.15rem}
+.step span{font-size:.9rem;color:var(--ink-2)}
+
+/* Listas de hechos */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.6rem 2rem}
+.fact{display:grid;gap:.35rem;min-width:0}
+.fact .k{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--olivo)}
+.fact p{font-size:.98rem}
+
+/* Escenarios */
+.matrix{display:grid;grid-template-columns:auto 1fr 1fr;grid-template-rows:1fr 1fr auto;gap:10px;align-items:stretch}
+.axis-y{grid-row:1/3;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);text-align:center}
+.axis-x{grid-column:2/4;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);display:flex;justify-content:space-between}
+.sc{background:var(--cal-2);padding:1.2rem;display:grid;gap:.45rem;align-content:start;border-left:4px solid var(--c)}
+.sc .p{font-family:var(--f-display);font-size:2rem;line-height:1;color:var(--c)}
+.sc b{font-size:1.05rem}
+.sc p{font-size:.9rem;color:var(--ink-2)}
+@media (max-width:640px){.matrix{grid-template-columns:1fr;grid-template-rows:none}.axis-y,.axis-x{display:none}}
+
+/* Tablas */
+.tbl{overflow-x:auto;border-top:2px solid var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{text-align:left;padding:.65rem .75rem;border-bottom:1px solid var(--linea);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.45rem;vertical-align:baseline;background:var(--c)}
+
+/* Galería de casas */
+.homes{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.6rem}
+.home{display:grid;gap:.6rem;align-content:start;min-width:0}
+.home img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.home h3 span{font-family:var(--f-text);font-size:.85rem;font-weight:500;color:var(--ink-2);margin-left:.4rem}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.15rem 1rem;font-size:.9rem}
+.kv dt{color:var(--ink-2)}
+.kv dd{margin:0;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:.75rem;font-weight:600;padding:.15rem .55rem;border-radius:999px;background:var(--c);color:var(--on-dark)}
+
+/* Banda de imagen */
+.band{position:relative}
+.band img{width:100%;height:clamp(260px,46vw,520px);object-fit:cover;display:block}
+.band figcaption{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));max-width:1080px;margin:0 auto}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.duo img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
+
+/* Barras */
+.bars{display:grid;gap:.7rem}
+.bar{display:grid;grid-template-columns:minmax(120px,13rem) 1fr auto;gap:.9rem;align-items:center;font-size:.92rem}
+.bar .track{height:14px;background:var(--cal-2);position:relative}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--c,var(--mar));width:var(--w)}
+.bar .v{font-variant-numeric:tabular-nums;min-width:3.5rem;text-align:right;font-weight:600}
+@media (max-width:520px){.bar{grid-template-columns:1fr auto}.bar .track{grid-column:1/3;grid-row:2}}
+
+/* Cita / posicionamiento */
+.quote{font-family:var(--f-display);font-size:clamp(1.35rem,2.6vw,1.9rem);font-weight:300;line-height:1.35;border-left:3px solid var(--terracota);padding-left:1.3rem;max-width:36ch}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.2rem}
+.pillar{display:grid;gap:.25rem}
+.pillar b{font-family:var(--f-display);font-weight:600;font-size:1.1rem}
+.pillar span{font-size:.9rem;color:var(--ink-2)}
+
+/* Checklist */
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.checks li{display:grid;grid-template-columns:1.6rem 1fr;gap:.4rem;font-size:.97rem}
+.checks li::before{content:"";width:1rem;height:1rem;border:2px solid var(--terracota);margin-top:.28rem}
+
+/* Embudo */
+.funnel{display:grid;gap:4px}
+.fn{display:grid;grid-template-columns:2rem 1fr auto;gap:.8rem;align-items:center;padding:.55rem .9rem;background:var(--cal-2);width:var(--w);min-width:min(100%,300px);font-size:.92rem}
+.fn i{font-style:normal;font-weight:700;color:var(--terracota);font-variant-numeric:tabular-nums}
+.fn em{font-style:normal;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+/* Hoja de ruta */
+.road{display:grid;gap:0;border-left:2px solid var(--ocre);margin-left:.4rem}
+.ri{position:relative;padding:0 0 1.8rem 1.6rem;display:grid;gap:.35rem}
+.ri::before{content:"";position:absolute;left:-7px;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--ocre)}
+.ri .when{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ocre)}
+.ri b{font-family:var(--f-display);font-weight:600;font-size:1.15rem}
+.ri ul{margin:0;padding-left:1.1rem;font-size:.95rem}
+
+/* Decisiones */
+.dec{counter-reset:d;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem 2rem}
+.dec li{counter-increment:d;display:grid;grid-template-columns:2.6rem 1fr;gap:.6rem;min-width:0}
+.dec li::before{content:counter(d,decimal-leading-zero);font-family:var(--f-display);font-size:1.6rem;line-height:1;color:var(--terracota)}
+.dec b{display:block;margin-bottom:.15rem}
+.dec span{font-size:.92rem;color:var(--ink-2)}
+
+/* Gráfico SVG */
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--ink-2);font-family:var(--f-text);font-size:12px}
+.chart .grid{stroke:var(--linea);stroke-width:1}
+.chart .line{fill:none;stroke:var(--terracota);stroke-width:2.5}
+.chart .area{fill:var(--terracota);opacity:.12}
+.chart .goal{stroke:var(--mar);stroke-dasharray:4 4;stroke-width:1.5}
+.chart .pt{fill:var(--cal);stroke:var(--terracota);stroke-width:2}
+.chart .goal-t{fill:var(--mar);font-weight:600}
+
+.note{font-size:.85rem;color:var(--ink-2);max-width:75ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.4rem;align-items:start}
+.two>*{min-width:0}
+.qgroup{display:grid;gap:.5rem}
+.qgroup ol{margin:0;padding-left:1.2rem;font-size:.95rem;display:grid;gap:.3rem}
+footer{padding-block:3rem 4rem;font-size:.85rem;color:var(--ink-2)}
+footer .wrap{display:grid;gap:1rem}
+
+/* Selector de idioma */
+.lang{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(16px,env(safe-area-inset-right,0px));z-index:3;display:flex;gap:2px;background:rgba(20,14,10,.55);border-radius:999px;padding:3px}
+.lang a{color:#F7F0E6;text-decoration:none;font-family:var(--f-text);font-size:.8rem;font-weight:700;letter-spacing:.06em;padding:.3rem .8rem;border-radius:999px}
+.lang a[aria-current="page"]{background:#F7F0E6;color:#2A2420}
+.lang a:focus-visible{outline:2px solid #F0C9A0;outline-offset:2px}
+
+/* Botón ejemplo website */
+.cta-web{display:inline-flex;align-items:center;gap:.55rem;margin-top:1.6rem;padding:.8rem 1.4rem;border-radius:999px;background:#F7F0E6;color:#2A2420;text-decoration:none;font-family:var(--f-text);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform .25s}
+.cta-web:hover{transform:translateY(-2px)}
+.cta-web.alt{background:var(--terracota);color:#F7F0E6;box-shadow:none;margin-top:0}
+
+/* Portada: dos proyectos + video */
+.hero .wrap.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.6rem,4vw,3rem);align-items:end}
+.hero .hgrid>*{min-width:0}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.6rem;max-width:560px}
+.pick{display:grid;gap:.15rem;padding:1rem 1.2rem;border-radius:14px;text-decoration:none;color:#F7F0E6;border:1px solid rgba(247,240,230,.55);background:rgba(20,14,10,.42);backdrop-filter:blur(6px);transition:transform .25s,background .25s}
+.pick:hover{transform:translateY(-2px);background:rgba(20,14,10,.62)}
+.pick.k{background:var(--terracota);border-color:var(--terracota)}
+.pick.k:hover{background:#8f4425}
+.pick small{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.pick b{font-family:var(--f-text);font-size:1.05rem;letter-spacing:.14em;font-weight:700}
+.hero .cta-web{margin-top:1rem}
+.vcard{background:rgba(20,14,10,.55);border:1px solid rgba(247,240,230,.25);border-radius:16px;padding:.55rem;backdrop-filter:blur(6px)}
+.vcard video{display:block;width:100%;aspect-ratio:16/9;border-radius:11px;background:#000}
+.vcard p{font-size:.82rem;color:#F0E2CF;padding:.55rem .35rem .2rem;margin:0}
+.vcard p b{color:#F7F0E6}
+@media (max-width:900px){.hero .wrap.hgrid{grid-template-columns:1fr}.picks{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.picks{grid-template-columns:1fr}}
+.hero::after{background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.6) 50%,rgba(0,0,0,.32) 100%),linear-gradient(0deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,0) 55%)!important}
+</style>
+
+<header class="hero">
+  <nav class="lang" aria-label="Idioma · Language"><a href="kaelo.html" aria-current="page" lang="es">ES</a><a href="kaelo-en.html" lang="en">EN</a></nav>
+  <img src="img/hero-c.jpg" alt="Render de una cabaña Tipo C de Vista Kaelo en la colina al atardecer">
+  <div class="wrap">
+   <div>
+    <p class="eyebrow">Informe de consultoría · actualizado al 2 de diciembre de 2026</p>
+    <h1>Vista Kaelo</h1>
+    <p class="sub">Evaluación, auditoría, plan de marketing 360 y plan de ventas</p>
+    <div class="meta"><span>Cañas, Los Santos · cerca de Playa Venao, Panamá</span><span>50 cabañas · 0 vendidas a noviembre de 2026</span><span>Modelo 4S + Foresight</span></div>
+    <a class="cta-web" href="ejemplo-website/es.html" target="_blank" rel="noopener">Ejemplo website <span aria-hidden="true">→</span></a> <a class="cta-web alt" href="index.html" style="margin-left:.5rem">← Inicio</a>
+   </div>
+
+  </div>
+  <p class="cap">Imagen ilustrativa · Tipo C</p>
+</header>
+
+<nav class="toc" aria-label="Capítulos">
+  <div class="wrap">
+    <a href="#veredicto">Veredicto</a>
+    <a href="#actualizacion">Qué cambió</a>
+    <a href="#contexto">2026</a>
+    <a href="#foresight">Foresight</a>
+    <a href="#scope">Scope</a>
+    <a href="#site">Site</a>
+    <a href="#synergy">Synergy</a>
+    <a href="#system">System</a>
+    <a href="#soluciones">Soluciones</a>
+    <a href="#programa-resort">Programa Resort</a>
+    <a href="#ruta">Hoja de ruta</a>
+    <a href="#decisiones">Decisiones</a>
+    <a href="#preguntas">Preguntas</a>
+  </div>
+</nav>
+
+<main>
+<section id="veredicto">
+  <div class="wrap">
+    <p class="eyebrow">Veredicto</p>
+    <p class="verdict" style="margin-top:1rem">Un buen producto, con un precio que <em>nadie más ofrece</em> en el corredor de Venao, presentado con una comunicación incoherente, <em>sin presencia digital</em> y con un contrato que asusta al comprador que más paga. A un mes de abrir la venta pública, todavía <em>no hay ninguna cabaña vendida</em>.</p>
+    <div class="figures">
+      <div class="fig"><b class="num">50</b><span>cabañas en tres tipologías (A, B, C)</span></div>
+      <div class="fig"><b class="num">US$12,4M</b><span>ingreso estimado con la lista de precios por fase</span></div>
+      <div class="fig"><b class="num">28</b><span>preventas (Friends &amp; Family y Pre-Sales) antes del inicio de obra en Q3 2028</span></div>
+      <div class="fig"><b class="num">0</b><span>cabañas vendidas a noviembre de 2026; la venta pública abre en enero</span></div>
+      <div class="fig"><b class="num">US$75k</b><span>presupuesto de marketing 2027 para Vista Kaelo</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="actualizacion">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Actualización · 2 de diciembre de 2026</p><h2>Qué cambió desde la primera versión</h2>
+      <p class="lead muted">Dekel y Makaya compartieron la presentación comercial y la presentación interna del equipo. Estos datos reemplazan a los supuestos de la primera versión.</p></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Tema</th><th>Antes</th><th>Ahora</th></tr></thead>
+      <tbody>
+        <tr><td>Ventas hechas</td><td>Sin dato</td><td><b>0 vendidas</b>; Friends &amp; Family en diciembre y venta pública en enero de 2027</td></tr>
+        <tr><td>Precios</td><td>Rangos por tipo y grilla propuesta</td><td><b>Cuatro fases</b>: US$2.500, 2.750, 3.000 y 3.300 por m² (9, 19, 16 y 6 cabañas)</td></tr>
+        <tr><td>Plan de pagos</td><td>Por definir</td><td><b>10% firma · 10% inicio de obra · 10% seis meses después · 70% entrega</b> (20/10/10/60 en Friends &amp; Family)</td></tr>
+        <tr><td>Meta de obra</td><td>28 reservas antes de julio de 2028</td><td>Coincide con las <b>28 cabañas de Friends &amp; Family y Pre-Sales</b>; obra en Q3 2028, entrega en Q3 2030</td></tr>
+        <tr><td>Quién vende</td><td>Por confirmar</td><td><b>Makaya es master broker</b> y tiene equipo de marketing; se propone una matriz de roles</td></tr>
+        <tr><td>Presupuesto</td><td>US$446k a 24 meses</td><td><b>US$75k en 2027</b>, propuesto con aprobación por trimestre</td></tr>
+        <tr><td>Compradores</td><td>Cinco personas de la consultoría</td><td><b>Cinco perfiles verificados</b> con datos de mercado de Panamá (ver Scope)</td></tr>
+        <tr><td>Nuevas propuestas</td><td>—</td><td><b>Programa Resort Kaelo</b> (alquiler de cabañas desocupadas), <b>Plan Renta Kaelo</b> y <b>Soluciones efectivas</b> para sismo, estructura y agua</td></tr>
+      </tbody></table></div>
+    <p class="note">El detalle operativo está en dos documentos nuevos: <a href="https://vista-kaelo-direccion-comercial.netlify.app" target="_blank" rel="noopener">Dirección Comercial</a> y <a href="https://vista-kaelo-plan-comercial.netlify.app" target="_blank" rel="noopener">Plan Comercial 2027</a> (acceso con cuenta del equipo).</p>
+  </div>
+</section>
+
+<section id="metodo">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Método</p><h2>Seis fases, del futuro posible al sistema de ventas</h2>
+      <p class="lead muted">El trabajo usó el modelo 4S de Constantinides para marketing digital (Scope, Site, Synergy, System), precedido por un ejercicio de foresight que define en qué futuros tiene que funcionar el plan.</p></div>
+    <div class="steps">
+      <div class="step"><small>Fase 0</small><b>Foresight</b><span>Fuerzas, tendencias, cuatro escenarios, alertas tempranas</span></div>
+      <div class="step"><small>Fase 1</small><b>Scope</b><span>Auditoría de producto, contrato, precios, mercados y marca</span></div>
+      <div class="step"><small>Fase 2</small><b>Site</b><span>Ecosistema digital, recorrido del comprador remoto, contenido de confianza</span></div>
+      <div class="step"><small>Fase 3</small><b>Synergy</b><span>Marketing 360, red de canales, presupuesto y calendario</span></div>
+      <div class="step"><small>Fase 4</small><b>System</b><span>CRM, playbook de ventas, indicadores y postventa</span></div>
+      <div class="step"><small>Fase 5</small><b>Síntesis</b><span>Este informe, la dirección comercial y el plan comercial 2027</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contexto">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Contexto</p><h2>Lo que cambió en 2026</h2>
+      <p class="lead muted">Estos hechos de este año reescriben el mensaje del proyecto. Ninguno estaba en los materiales de venta actuales.</p></div>
+    <div class="facts">
+      <div class="fact"><span class="k">Sismo · 9 de octubre</span><p>Terremoto de magnitud 7,5 con epicentro cerca de Tonosí. Hoteles de Venao muy dañados, más de la mitad de los de Pedasí con daños y el puente del río Oria afectado. La estructura de las casas pasa a ser el primer mensaje de confianza.</p></div>
+      <div class="fact"><span class="k">Agua</span><p>Azuero arrastra una crisis desde mayo de 2025 por la contaminación de los ríos La Villa y Estivaná, sin solución definitiva. Quien demuestre agua propia gana la venta.</p></div>
+      <div class="fact"><span class="k">Residencia · septiembre</span><p>El Decreto Ejecutivo 17 deja en US$300k la inversión para Inversionista Calificado en vivienda nueva de primera venta. Una reventa necesita US$500k. La residencia se tramita al escriturar.</p></div>
+      <div class="fact"><span class="k">Impuesto de transferencia</span><p>La Ley 546 exime los primeros B/.120k en primera venta y anula la cláusula que traslada el ITBI al comprador. Hay que revisar el contrato.</p></div>
+      <div class="fact"><span class="k">Reputación país</span><p>Panamá salió de la lista fiscal de la Unión Europea en octubre, tras salir de la lista gris del GAFI (2023) y de la lista de alto riesgo de la UE (2025).</p></div>
+      <div class="fact"><span class="k">Mercado de vivienda</span><p>La venta de vivienda nueva cayó cerca de 40% en 2025 y los extranjeros ya son más del 45% de la demanda. Cerca del 70% de los panameños no califica para una hipoteca, y el interés preferencial solo cubre viviendas de hasta US$120k.</p></div>
+      <div class="fact"><span class="k">Alquiler corto en Venao</span><p>73 anuncios, 34% de ocupación y US$282 por noche entre noviembre de 2025 y octubre de 2026, con marzo como mes más alto (AirROI). El sismo dañó más de la mitad del alojamiento de Pedasí.</p></div>
+      <div class="fact"><span class="k">Presencia digital</span><p>vistakaelo.com dejó de funcionar hacia octubre de 2026 y el antiguo dominio azuerohills.com quedó libre para que cualquiera lo registre.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="foresight">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Fase 0 · Foresight</p><h2>Cuatro futuros posibles hasta 2031</h2>
+      <p class="lead muted">Los dos ejes con más impacto e incertidumbre son la recuperación del corredor de Azuero y el flujo de compradores internacionales. Las probabilidades son subjetivas y se revisan cada trimestre con el radar de alertas.</p></div>
+    <div class="matrix" role="group" aria-label="Matriz de escenarios">
+      <div class="axis-y">Flujo internacional · bajo → alto</div>
+      <div class="sc" style="--c:var(--mar)"><span class="p num">30%</span><b>③ Refugio Plan B</b><p>El destino sigue frágil, pero se compra residencia y seguridad jurídica. Israel y EE. UU. responden. Más roadshow y visitas en vivo por video.</p></div>
+      <div class="sc" style="--c:var(--ok)"><span class="p num">25%</span><b>① Azuero Dorado</b><p>El corredor se consolida y el mundo lo descubre. Adelantar subidas de precio, priorizar B y C, lista de espera.</p></div>
+      <div class="sc" style="--c:var(--bad)"><span class="p num">20%</span><b>④ Tierra Seca</b><p>Sismo, sequía y crisis frenan las ventas. Congelar la pauta internacional, vender a la red propia y preparar una fase reducida de 15 a 20 cabañas.</p></div>
+      <div class="sc" style="--c:var(--ocre)"><span class="p num">25%</span><b>② Fiesta Local</b><p>Azuero se recupera, pero el comprador es panameño. Más Ciudad de Panamá, bancos y ferias locales; menos Canadá y Europa.</p></div>
+      <div class="axis-x"><span>Corredor débil</span><span>Corredor fuerte</span></div>
+    </div>
+    <div class="two">
+      <div class="qgroup"><h3>Diez decisiones sin arrepentimiento</h3><p class="muted" style="font-size:.95rem">Funcionan en los cuatro escenarios.</p>
+        <ol>
+          <li>Fideicomiso de preventa con desembolsos por avance verificado</li>
+          <li>Autosuficiencia demostrable: agua, energía e internet</li>
+          <li>Resiliencia sísmica comunicada con memoria estructural y seguro</li>
+          <li>Contrato reequilibrado</li>
+          <li>Una sola marca y una sola voz</li>
+          <li>Certificación ambiental y afirmaciones verificables</li>
+          <li>Verificación legal de la residencia antes de comunicarla</li>
+          <li>Proyección de renta conservadora</li>
+          <li>Contenido citable por buscadores e IA</li>
+          <li>Estudio de impacto ambiental resuelto para proteger el inicio en 2028</li>
+        </ol></div>
+      <div class="qgroup"><h3>Alertas que se vigilan cada trimestre</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Indicador</th><th>Umbral</th></tr></thead>
+          <tbody>
+            <tr><td>Reservas frente al plan</td><td>Menos del 70% dos trimestres seguidos</td></tr>
+            <tr><td>Reservas por encima del plan</td><td>Más del 120% dos trimestres → subir precio</td></tr>
+            <tr><td>Compradores extranjeros</td><td>Menos del 30% de las reservas</td></tr>
+            <tr><td>Vía de acceso y puente del Oria</td><td>Sin reapertura en junio de 2027</td></tr>
+            <tr><td>Réplicas sísmicas</td><td>Cualquier evento mayor de 6</td></tr>
+            <tr><td>Umbrales de residencia</td><td>Cambio en US$200k o US$300k</td></tr>
+            <tr><td>Ley de alquiler corto</td><td>Aprobación del impuesto del 15%</td></tr>
+          </tbody></table></div></div>
+    </div>
+  </div>
+</section>
+
+<figure class="band" style="margin:0">
+  <img src="img/club.jpg" alt="Render de la casa club con piscina de Vista Kaelo" loading="lazy">
+  <figcaption class="cap">Imagen ilustrativa · Casa club y piscina</figcaption>
+</figure>
+
+<section id="scope">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Fase 1 · Scope</p><h2>Qué se vende, a quién y a qué precio</h2>
+      <p class="lead muted">El producto está bien resuelto. Lo que falla es todo lo que lo rodea: documentos que se contradicen, datos que faltan y un contrato desequilibrado.</p></div>
+
+    <div class="tbl"><table>
+      <thead><tr><th>Área</th><th>Estado</th><th>En una línea</th></tr></thead>
+      <tbody>
+        <tr><td>Producto y arquitectura</td><td><span class="dot" style="--c:var(--ok)"></span>Bien</td><td>Cabañas bien diseñadas y amenidades proporcionadas para 50 unidades</td></tr>
+        <tr><td>Mezcla de tipologías</td><td><span class="dot" style="--c:var(--warn)"></span>Ajustar</td><td>El Tipo A no se sostiene como inversión; el Tipo C es el mejor producto y está subvaluado</td></tr>
+        <tr><td>Coherencia documental</td><td><span class="dot" style="--c:var(--bad)"></span>Crítico</td><td>Dos nombres, dos masterplans, varios contactos y cuatro nombres para el producto</td></tr>
+        <tr><td>Contrato y reserva</td><td><span class="dot" style="--c:var(--bad)"></span>Crítico</td><td>Cláusulas que un abogado extranjero recomendaría no firmar</td></tr>
+        <tr><td>Precio</td><td><span class="dot" style="--c:var(--warn)"></span>Ajustar</td><td>Competitivo en total, pero cobra la terraza como si fuera interior</td></tr>
+        <tr><td>Datos que faltan</td><td><span class="dot" style="--c:var(--bad)"></span>Crítico</td><td>Mantenimiento, reserva, FF&amp;E, agua, sismo, permiso ambiental</td></tr>
+        <tr><td>Marca</td><td><span class="dot" style="--c:var(--warn)"></span>Ajustar</td><td>Identidad visual cuidada; "eco-village" no es "lujo"</td></tr>
+      </tbody></table></div>
+
+    <div class="homes">
+      <article class="home">
+        <img src="img/tipo-a.jpg" alt="Render de la cabaña Tipo A con terraza" loading="lazy">
+        <h3>Tipo A <span>1 habitación</span></h3>
+        <dl class="kv"><dt>Unidades</dt><dd>20 (A1 y A2)</dd><dt>Área total</dt><dd>75,34–78,54 m²</dd><dt>Friends &amp; Family</dt><dd>US$188–196k</dd><dt>Pre-Sales</dt><dd>US$207–216k</dd><dt>Post-construcción</dt><dd>US$249–259k</dd><dt>Renta neta</dt><dd>~0–1%</dd></dl>
+        <p style="font-size:.93rem"><span class="tag" style="--c:var(--olivo)">Uso propio y residencia</span></p>
+        <p class="muted" style="font-size:.9rem">Para el retiro activo y el nómada. Cerca del umbral de Países Amigos (US$200k).</p>
+      </article>
+      <article class="home">
+        <img src="img/tipo-b.jpg" alt="Render de la cabaña Tipo B al atardecer" loading="lazy">
+        <h3>Tipo B <span>2 habitaciones</span></h3>
+        <dl class="kv"><dt>Unidades</dt><dd>20 (B1 y B2)</dd><dt>Área total</dt><dd>93,26–96,46 m²</dd><dt>Friends &amp; Family</dt><dd>US$233–241k</dd><dt>Pre-Sales</dt><dd>US$256–265k</dd><dt>Post-construcción</dt><dd>US$308–318k</dd><dt>Renta neta</dt><dd>~3,5–4%</dd></dl>
+        <p style="font-size:.93rem"><span class="tag" style="--c:var(--ocre)">Uso mixto</span></p>
+        <p class="muted" style="font-size:.9rem">Para la familia panameña que va a Venao varios fines de semana al año y alquila el resto.</p>
+      </article>
+      <article class="home">
+        <img src="img/interior-c.jpg" alt="Render del interior del Tipo C con cocina, comedor y terraza" loading="lazy">
+        <h3>Tipo C <span>la más amplia</span></h3>
+        <dl class="kv"><dt>Unidades</dt><dd>10</dd><dt>Área total</dt><dd>100,65 m²</dd><dt>Friends &amp; Family</dt><dd>US$251.625</dd><dt>Pre-Sales</dt><dd>US$276.788</dd><dt>Construcción</dt><dd>US$301.950</dd><dt>Post-construcción</dt><dd>US$332.145</dd><dt>Renta neta</dt><dd>~5–6%</dd></dl>
+        <p style="font-size:.93rem"><span class="tag" style="--c:var(--terracota)">Inversión estrella</span></p>
+        <p class="muted" style="font-size:.9rem">Solo 10 unidades. Desde la fase de Construcción cruza los US$300k de Inversionista Calificado; en preventa todavía no.</p>
+      </article>
+    </div>
+    <p class="note">Precios de la lista oficial de Dekel, sujetos a ubicación, disponibilidad y lista final. Rendimientos netos estimados por la consultoría con 30% de gestión, 15% de impuesto al alquiler turístico propuesto y US$300 al mes de mantenimiento; son de uso interno y nunca una promesa al comprador.</p>
+
+    <div class="two">
+      <div class="stack" style="gap:1rem">
+        <h3>Cuatro fases de precio</h3>
+        <div class="bars">
+          <div class="bar"><span>Friends &amp; Family · US$2.500/m²</span><span class="track"><span class="fill" style="--w:47%;--c:var(--olivo)"></span></span><span class="v">9</span></div>
+          <div class="bar"><span>Pre-Sales · US$2.750/m²</span><span class="track"><span class="fill" style="--w:100%;--c:var(--mar)"></span></span><span class="v">19</span></div>
+          <div class="bar"><span>Construcción · US$3.000/m²</span><span class="track"><span class="fill" style="--w:84%;--c:var(--ocre)"></span></span><span class="v">16</span></div>
+          <div class="bar"><span>Post-construcción · US$3.300/m²</span><span class="track"><span class="fill" style="--w:32%;--c:var(--terracota)"></span></span><span class="v">6</span></div>
+        </div>
+        <p class="note">Ventanas: 2026–2027, 2027–2028, 2028–2029 y 2029. Las 28 primeras se venden antes del inicio de obra.</p>
+      </div>
+      <div class="stack" style="gap:1rem">
+        <h3>Planes de pago</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Plan</th><th>Estructura</th></tr></thead>
+          <tbody>
+            <tr><td><b>Friends &amp; Family</b></td><td>20% firma · 10% inicio de obra · 10% seis meses después · 60% entrega</td></tr>
+            <tr><td><b>Pre-Sales a Post</b></td><td>10% firma · 10% inicio de obra · 10% seis meses después · 70% entrega</td></tr>
+            <tr><td><b>Mobiliario (opcional)</b></td><td>50% adenda · 40% antes de instalar · 10% con el inventario</td></tr>
+            <tr><td><b>Plan Renta Kaelo</b> <span class="muted">(propuesta)</span></td><td>Abono de 30–50%; el proyecto financia el saldo y la renta neta de la cabaña lo amortiza. Cupo de 10 cabañas, pago mínimo anual y plazo máximo de 10 años. Requiere visto bueno del banco, legal y un operador.</td></tr>
+          </tbody></table></div>
+        <p class="note">Entrada en preventa desde US$20.719 (10% de una A1). Planes confirmados por Dekel el 27 de noviembre de 2026.</p>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="stack" style="gap:1rem">
+        <h3>El precio, visto por un broker</h3>
+        <p class="prose">La lista cobra la terraza al mismo precio que el interior. Un A2 en la última fase sale a <b class="num">US$4.504</b> por m² cerrado, casi lo mismo que Villa Marina (<b class="num">~US$4.580</b>), que está frente a Venao. El C1 es el más barato por m² cerrado y el de mejor renta.</p>
+        <p class="prose"><b>Propuesta:</b> precio por unidad = área ponderada (terraza al 50–60%) × base de la fase × factor de tipología × factor de ubicación. El precio sube por ritmo de ventas, no por fecha. La lista oficial usa hoy un precio plano por m² total; la grilla ponderada queda como mejora para la fase de Construcción.</p>
+      </div>
+      <div class="stack" style="gap:1rem">
+        <h3>Las cláusulas que frenan la venta</h3>
+        <div class="tbl"><table><tbody>
+          <tr><td><b>5.ª</b></td><td>Pagos a una cuenta del vendedor, sin fideicomiso</td></tr>
+          <tr><td><b>7.ª</b></td><td>Subida de precio por costos sin tope</td></tr>
+          <tr><td><b>8.ª</b></td><td>Entrega estimada sin fecha límite ni compensación</td></tr>
+          <tr><td><b>13.ª</b></td><td>Retención del 80% de lo pagado si el comprador incumple</td></tr>
+          <tr><td><b>14.ª</b></td><td>Si incumple el vendedor, solo devuelve, sin intereses</td></tr>
+          <tr><td><b>22.ª</b></td><td>El vendedor puede abandonar por razones financieras</td></tr>
+        </tbody></table></div>
+        <p class="note">Recomendación: fideicomiso, tope de 3–5% con derecho de salida, fecha límite, penalidades simétricas y reserva reembolsable 15 días. Revisar con el abogado del proyecto.</p>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="stack" style="gap:1rem">
+        <h3>Prioridad de mercados</h3>
+        <div class="bars">
+          <div class="bar"><span>Ciudad de Panamá</span><span class="track"><span class="fill" style="--w:84%;--c:var(--terracota)"></span></span><span class="v">21</span></div>
+          <div class="bar"><span>Israel</span><span class="track"><span class="fill" style="--w:80%;--c:var(--terracota)"></span></span><span class="v">20</span></div>
+          <div class="bar"><span>EE. UU.</span><span class="track"><span class="fill" style="--w:76%"></span></span><span class="v">19</span></div>
+          <div class="bar"><span>Canadá</span><span class="track"><span class="fill" style="--w:76%"></span></span><span class="v">19</span></div>
+          <div class="bar"><span>Visitantes de Venao</span><span class="track"><span class="fill" style="--w:76%"></span></span><span class="v">19</span></div>
+          <div class="bar"><span>Europa</span><span class="track"><span class="fill" style="--w:64%;--c:var(--olivo)"></span></span><span class="v">16</span></div>
+          <div class="bar"><span>LatAm</span><span class="track"><span class="fill" style="--w:60%;--c:var(--olivo)"></span></span><span class="v">15</span></div>
+        </div>
+        <p class="note">Puntuación sobre 25: encaje, tamaño, acceso, robustez y urgencia. Terracota: mercados ancla. Tras el sismo, el canal de visitantes de Venao queda debilitado a corto plazo.</p>
+      </div>
+      <div class="stack" style="gap:1rem">
+        <h3>Cinco perfiles verificados</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Perfil · prioridad</th><th>Producto</th></tr></thead>
+          <tbody>
+            <tr><td><b>1 · Semirresidente extranjero</b><br><span class="muted">50–72 años, EE. UU., Canadá y Alemania; vive la temporada seca y alquila el resto</span></td><td>A o B</td></tr>
+            <tr><td><b>2 · Inversionista latinoamericano</b><br><span class="muted">35–60 años, Colombia, Venezuela, Perú y Panamá; cifras claras sin prometer retornos</span></td><td>A en preventa</td></tr>
+            <tr><td><b>3 · Inversionista de residencia</b><br><span class="muted">40–65 años; busca Inversionista Calificado con US$300k o más</span></td><td>C desde Construcción</td></tr>
+            <tr><td><b>3 · Trabajo remoto y familia expat</b><br><span class="muted">30–50 años, comunidad de surf y bienestar de Venao</span></td><td>B</td></tr>
+            <tr><td><b>4 · Familia patrimonial de Azuero</b><br><span class="muted">Segmento alto de Chitré, Las Tablas y Santiago; red propia y referidos</span></td><td>B o C</td></tr>
+          </tbody></table></div>
+        <p class="note">Verificados con datos de 2025–2026: el retiro en Panamá (n.º 2 del índice de International Living 2026), los certificados de Inversionista Calificado por nacionalidad y los salarios e hipotecas de Azuero. Reemplazan a las cinco personas de la primera versión.</p>
+      </div>
+    </div>
+
+    <div class="stack" style="gap:1.6rem">
+      <h3>Posicionamiento: lujo silencioso de naturaleza</h3>
+      <p class="quote">Vida privada en la colina, a pocos minutos de las olas. Venao, sin el ruido de Venao.</p>
+      <p class="prose muted">No es lujo tradicional: no está frente al mar, las casas miden 75–101 m² y el ticket está por debajo de US$350k. Venderlo como "luxury" lo pondría a competir con proyectos de US$575k a 2M y perdería credibilidad. El lujo que sí ofrece es de experiencia: espacio, silencio, vista y salud.</p>
+      <div class="pillars">
+        <div class="pillar"><b>Espacio y silencio</b><span>50 casas en una colina, baja densidad</span></div>
+        <div class="pillar"><b>Bienestar diario</b><span>Wellness, yoga, huerto, cowork</span></div>
+        <div class="pillar"><b>Hogar resiliente</b><span>Agua propia, energía solar, diseño sísmico</span></div>
+        <div class="pillar"><b>Compra segura</b><span>Fideicomiso, contrato claro, inventario a la vista</span></div>
+        <div class="pillar"><b>Llave en mano</b><span>FF&amp;E, gestión de renta, conserjería</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="site">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Fase 2 · Site</p><h2>Hoy Vista Kaelo no tiene sitio web</h2>
+      <p class="lead muted">Para un producto que se vende a distancia a extranjeros, la presencia digital es la prioridad número uno, por delante de cualquier campaña.</p></div>
+    <p><a class="cta-web alt" href="ejemplo-website/es.html" target="_blank" rel="noopener">Ver el ejemplo de sitio web <span aria-hidden="true">→</span></a></p>
+    <div class="two">
+      <div class="stack" style="gap:1rem">
+        <h3>Lo que encontramos</h3>
+        <ul class="checks">
+          <li>vistakaelo.com no carga para nadie: el dominio está pagado hasta 2027, pero el hosting desapareció hacia octubre de 2026.</li>
+          <li>El link de la bio de Instagram lleva a una página muerta desde diciembre de 2024.</li>
+          <li>azuerohills.com está libre, pero Google lo sigue mostrando y la cuenta vieja de Instagram (2.451 seguidores) enlaza ahí.</li>
+          <li>Cuatro teléfonos, dos correos y tres distancias distintas a la playa circulan en materiales públicos.</li>
+          <li>El sitio anterior no medía nada: no hay datos de visitas ni de contactos.</li>
+        </ul>
+      </div>
+      <div class="stack" style="gap:1rem">
+        <h3>Frente a la competencia</h3>
+        <div class="bars">
+          <div class="bar"><span>Villa Marina</span><span class="track"><span class="fill" style="--w:95%;--c:var(--olivo)"></span></span><span class="v">19</span></div>
+          <div class="bar"><span>Blue Venao (Dekel)</span><span class="track"><span class="fill" style="--w:40%"></span></span><span class="v">8</span></div>
+          <div class="bar"><span>Vervana</span><span class="track"><span class="fill" style="--w:30%"></span></span><span class="v">6</span></div>
+          <div class="bar"><span>Vista Kaelo hoy</span><span class="track"><span class="fill" style="--w:0%;--c:var(--terracota)"></span></span><span class="v" style="color:var(--terracota)">0</span></div>
+        </div>
+        <p class="note">Puntuación sobre 20 en diez criterios: sitio funcionando, precios, inventario, planos, video, residencia, escrow, idiomas, agenda y prueba social. Vervana se evaluó por su nota de prensa. Villa Marina publica precios, inventario, información de visa y escrow, en inglés, español y hebreo.</p>
+      </div>
+    </div>
+
+    <div class="two">
+      <div class="stack" style="gap:1rem">
+        <h3>Rescate en 72 horas</h3>
+        <ul class="checks">
+          <li>Apuntar el dominio a un servidor activo y publicar una página provisional con precio y WhatsApp</li>
+          <li>Comprobar que el correo info@ recibe mensajes</li>
+          <li>Registrar azuerohills.com y redirigirlo al dominio oficial</li>
+          <li>Corregir los links de las dos cuentas de Instagram</li>
+          <li>Dejar un solo WhatsApp y un solo correo en todos los materiales</li>
+          <li>Poner dominios y cuentas a nombre del proyecto, no de una agencia o una persona</li>
+        </ul>
+        <p class="note">Costo estimado: menos de US$1.500.</p>
+      </div>
+      <div class="stack" style="gap:1rem">
+        <h3>El sitio nuevo, en 6 a 8 semanas</h3>
+        <div class="tbl"><table><tbody>
+          <tr><td><b>Disponibilidad</b></td><td>Masterplan clicable con estado y precio por unidad</td></tr>
+          <tr><td><b>Calculadora</b></td><td>Plan de pagos, impuestos y mantenimiento</td></tr>
+          <tr><td><b>Residencia</b></td><td>Tres preguntas → vía posible, con aviso legal</td></tr>
+          <tr><td><b>Vista real</b></td><td>Video de dron a la altura de cada terraza</td></tr>
+          <tr><td><b>Centro de confianza</b></td><td>Sismo, agua, título, fideicomiso, impuestos</td></tr>
+          <tr><td><b>Idiomas</b></td><td>Español e inglés</td></tr>
+          <tr><td><b>Medición</b></td><td>Analítica, píxeles y CRM desde el día uno</td></tr>
+        </tbody></table></div>
+        <p class="note">Presupuesto estimado del sitio y los activos visuales: US$36–77k.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<figure class="band" style="margin:0">
+  <div class="duo">
+    <img src="img/wellness.jpg" alt="Render del área de wellness y yoga" loading="lazy">
+    <img src="img/recepcion.jpg" alt="Render de la recepción del proyecto" loading="lazy">
+  </div>
+  <figcaption class="cap">Imágenes ilustrativas · Wellness y recepción</figcaption>
+</figure>
+
+<section id="synergy">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Fase 3 · Synergy</p><h2>Primero la red propia, después el mundo</h2>
+      <p class="lead muted">El plan 360 se apoya en tres patas: la red de quienes ya conocen a Dekel, una red de brokers con reglas claras y contenido que responde a los miedos del comprador.</p></div>
+    <p class="note" style="border-left:4px solid var(--ocre);font-size:1rem;max-width:72ch"><b>Importante: estos presupuestos son recomendaciones.</b> Los montos de campañas, anuncios, pauta, marketing digital y eventos están calculados según el tipo de proyecto que se comercializa. No hay nada escrito en piedra: cada monto y su reparto se pueden modificar.</p>
+
+    <div class="facts">
+      <div class="fact"><span class="k">Red propia · meses 1 a 6</span><p>Dueños de lotes de Azuero Hills, propietarios de Blue Venao, la comunidad israelí de Panamá y los seguidores de la cuenta vieja. Las 10 primeras familias son "fundadoras". Crédito de US$5.000 por venta referida, en especie para respetar la ley de corredores.</p></div>
+      <div class="fact"><span class="k">Makaya y brokers · desde el mes 1</span><p>Makaya, master broker del proyecto, coordina una red de hasta 20 corredores con licencia panameña, comisión del 5% pagada en dos tramos y el mismo inventario del sitio. Los brokers extranjeros cobran a través de un corredor panameño.</p></div>
+      <div class="fact"><span class="k">Contenido de confianza</span><p>Serie de video "Construir en la colina" con el ingeniero, el arquitecto y el desarrollador. Después del sismo, el 40% del contenido habla de obra, estructura, agua y contrato.</p></div>
+      <div class="fact"><span class="k">Enero de 2027</span><p>Apertura de la venta pública, Live and Invest in Panama (20 al 22 de enero, con tour por el Pacífico del 24 al 28), Golden Hour en el terreno como evento de lanzamiento (propuesto para el 30 de enero) y la Expo Inmobiliaria ACOBIR. Es la primera gran ventana de venta.</p></div>
+      <div class="fact"><span class="k">Venao después del sismo</span><p>Ninguna campaña comercial local en diciembre. Apoyo concreto a la reconstrucción y empleo local en la cabaña modelo, sin usarlo en publicidad.</p></div>
+      <div class="fact"><span class="k">La cabaña modelo</span><p>Es una pieza de marketing, no solo de obra. Su apertura, prevista para el último trimestre de 2027, es un hito de campaña.</p></div>
+    </div>
+
+    <div class="two">
+      <div class="stack" style="gap:1rem">
+        <h3>De dónde vendrán las ventas</h3>
+        <div class="bars">
+          <div class="bar"><span>Brokers</span><span class="track"><span class="fill" style="--w:100%;--c:var(--mar)"></span></span><span class="v">35%</span></div>
+          <div class="bar"><span>Red propia y referidos</span><span class="track"><span class="fill" style="--w:71%;--c:var(--terracota)"></span></span><span class="v">25%</span></div>
+          <div class="bar"><span>Digital directo</span><span class="track"><span class="fill" style="--w:71%;--c:var(--ocre)"></span></span><span class="v">25%</span></div>
+          <div class="bar"><span>Eventos y ferias</span><span class="track"><span class="fill" style="--w:29%;--c:var(--olivo)"></span></span><span class="v">10%</span></div>
+          <div class="bar"><span>Visitantes de Venao</span><span class="track"><span class="fill" style="--w:14%;--c:var(--ink-2)"></span></span><span class="v">5%</span></div>
+        </div>
+        <p class="note">Supuestos de la consultoría, a ajustar con los datos de los primeros 90 días.</p>
+      </div>
+      <div class="stack" style="gap:1rem">
+        <h3>Presupuesto de marketing 2027 · Vista Kaelo</h3>
+        <div class="bars">
+          <div class="bar"><span>Pauta digital</span><span class="track"><span class="fill" style="--w:100%;--c:var(--terracota)"></span></span><span class="v">34k</span></div>
+          <div class="bar"><span>Contenido y materiales</span><span class="track"><span class="fill" style="--w:53%"></span></span><span class="v">18k</span></div>
+          <div class="bar"><span>Eventos y relaciones</span><span class="track"><span class="fill" style="--w:44%"></span></span><span class="v">15k</span></div>
+          <div class="bar"><span>Infraestructura digital</span><span class="track"><span class="fill" style="--w:24%"></span></span><span class="v">8k</span></div>
+        </div>
+        <p class="note">Total US$75k para Kaelo, propuestos con aprobación por trimestre (Q1 US$22k). La propuesta inicial de US$446k a 24 meses se redujo; se mantienen el sitio, el contenido de confianza, la red propia, los brokers y Live and Invest.</p>
+      </div>
+    </div>
+
+    <div class="stack" style="gap:1rem">
+      <h3>Meta acumulada de reservas firmes</h3>
+      <div class="chart" role="img" aria-label="Meta acumulada de reservas por trimestre: 5 en Q1 2027, 9 en Q2, 14 en Q3, 19 en Q4, 24 en Q1 2028, 28 en Q2 2028, 32 en Q3 2028 y 35 en Q4 2028">
+        <svg viewBox="0 0 720 260" preserveAspectRatio="xMidYMid meet">
+          <g>
+            <line class="grid" x1="50" x2="700" y1="220" y2="220"/>
+            <line class="grid" x1="50" x2="700" y1="165" y2="165"/>
+            <line class="grid" x1="50" x2="700" y1="110" y2="110"/>
+            <line class="grid" x1="50" x2="700" y1="55" y2="55"/>
+            <text x="40" y="224" text-anchor="end">0</text>
+            <text x="40" y="169" text-anchor="end">10</text>
+            <text x="40" y="114" text-anchor="end">20</text>
+            <text x="40" y="59" text-anchor="end">30</text>
+            <line class="goal" x1="50" x2="700" y1="66" y2="66"/>
+            <text class="goal-t" x="56" y="60">28 reservas para iniciar la obra</text>
+            <path class="area" d="M80,192.5 L165,170.5 L250,143 L335,115.5 L420,88 L505,66 L590,44 L675,27.5 L675,220 L80,220 Z"/>
+            <path class="line" d="M80,192.5 L165,170.5 L250,143 L335,115.5 L420,88 L505,66 L590,44 L675,27.5"/>
+            <circle class="pt" cx="80" cy="192.5" r="4.5"/><circle class="pt" cx="165" cy="170.5" r="4.5"/><circle class="pt" cx="250" cy="143" r="4.5"/><circle class="pt" cx="335" cy="115.5" r="4.5"/><circle class="pt" cx="420" cy="88" r="4.5"/><circle class="pt" cx="505" cy="66" r="6" style="fill:var(--terracota)"/><circle class="pt" cx="590" cy="44" r="4.5"/><circle class="pt" cx="675" cy="27.5" r="4.5"/>
+            <text x="80" y="242" text-anchor="middle">Q1·27</text><text x="165" y="242" text-anchor="middle">Q2·27</text><text x="250" y="242" text-anchor="middle">Q3·27</text><text x="335" y="242" text-anchor="middle">Q4·27</text><text x="420" y="242" text-anchor="middle">Q1·28</text><text x="505" y="242" text-anchor="middle">Q2·28</text><text x="590" y="242" text-anchor="middle">Q3·28</text><text x="675" y="242" text-anchor="middle">Q4·28</text>
+          </g>
+        </svg>
+      </div>
+      <p class="note">Metas actualizadas con las fases de precio: 5 en Q1 2027 (3 de Friends &amp; Family), las 9 de Friends &amp; Family en Q2 y 5 por trimestre hasta las 28 de Pre-Sales. Después de junio de 2028 se vende la fase de Construcción. El precio sube de fase cuando se vende el inventario de la fase vigente, con 15 días de aviso.</p>
+    </div>
+  </div>
+</section>
+
+<section id="system">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Fase 4 · System</p><h2>La máquina que convierte un contacto en propietario</h2>
+      <p class="lead muted">Un solo CRM, un embudo con tiempos máximos, un equipo pequeño y bilingüe, y un tablero que conecta las alertas con acciones.</p></div>
+    <div class="two">
+      <div class="stack" style="gap:1rem">
+        <h3>El embudo, con probabilidad de cierre</h3>
+        <div class="funnel">
+          <div class="fn" style="--w:100%"><i>1</i><span>Lead · respuesta en 15 min</span><em>1%</em></div>
+          <div class="fn" style="--w:94%"><i>2</i><span>Contactado</span><em>3%</em></div>
+          <div class="fn" style="--w:88%"><i>3</i><span>Calificado</span><em>8%</em></div>
+          <div class="fn" style="--w:82%"><i>4</i><span>Llamada de descubrimiento</span><em>15%</em></div>
+          <div class="fn" style="--w:76%"><i>5</i><span>Visita, en persona o por video</span><em>30%</em></div>
+          <div class="fn" style="--w:70%"><i>6</i><span>Propuesta escrita</span><em>45%</em></div>
+          <div class="fn" style="--w:64%"><i>7</i><span>Reserva reembolsable 15 días</span><em>75%</em></div>
+          <div class="fn" style="--w:58%"><i>8</i><span>Promesa firmada</span><em>95%</em></div>
+          <div class="fn" style="--w:52%"><i>9</i><span>Propietario</span><em>100%</em></div>
+        </div>
+        <p class="note">Cada pérdida se registra con su motivo. Si "contrato" o "sismo" superan el 20% en un trimestre, el tema sube al comité de dirección.</p>
+      </div>
+      <div class="stack" style="gap:1.4rem">
+        <div class="qgroup"><h3>Equipo</h3>
+          <ol>
+            <li>Director General de Marketing y Ventas: líder del proyecto; estrategia, marca, pauta, CRM y tablero</li>
+            <li>Makaya, master broker: atención, visitas, cierres y red de corredores de Kaelo</li>
+            <li>Gerente Comercial de Dekel: control del embudo de Kaelo</li>
+            <li>Asesor con hebreo, si se activa el mercado israelí</li>
+            <li>Proveedores de contenido, web y pauta</li>
+          </ol>
+          <p class="muted" style="font-size:.9rem">Las funciones se fijan en una matriz de roles firmada con Makaya para no pagar dos veces el mismo trabajo.</p></div>
+        <div class="qgroup"><h3>Playbook</h3>
+          <p style="font-size:.95rem">Proceso en 7 pasos con guiones en español e inglés, 5 preguntas de calificación y 18 objeciones con respuesta honesta y su prueba. Nunca se promete rentabilidad ni "residencia incluida". El asesor no da descuentos fuera de los incentivos oficiales; el director aprueba hasta 2% y lo que pase de eso, Dekel.</p></div>
+        <div class="qgroup"><h3>Postventa hasta 2030</h3>
+          <p style="font-size:.95rem">Reporte mensual con fotos fechadas, video trimestral, día abierto en la obra cada semestre, selección de acabados un año antes de la entrega. Las malas noticias se cuentan primero a los compradores.</p></div>
+      </div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Indicador</th><th>Meta inicial</th></tr></thead>
+      <tbody>
+        <tr><td><b>Reservas firmes acumuladas frente al plan</b></td><td>28 en el segundo trimestre de 2028</td></tr>
+        <tr><td>Leads calificados al mes</td><td class="num">75–150</td></tr>
+        <tr><td>Tiempo de primera respuesta</td><td>Menos de 15 min en horario, 2 h fuera</td></tr>
+        <tr><td>Visita → reserva</td><td class="num">20%</td></tr>
+        <tr><td>Reserva → promesa</td><td class="num">90% o más</td></tr>
+        <tr><td>Descuento promedio</td><td>Menos del 3%</td></tr>
+        <tr><td>Desistimientos tras la promesa</td><td>Menos del 5%</td></tr>
+        <tr><td>Ventas por referido</td><td class="num">25% del total</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section id="soluciones">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Soluciones efectivas</p><h2>Sismo, estructura y agua: de objeción a argumento</h2>
+      <p class="lead muted">El comprador va a preguntar por estas tres cosas antes que por el precio. La respuesta es un expediente técnico que se entrega por escrito, no un mensaje.</p></div>
+    <div class="facts">
+      <div class="fact"><span class="k">Sismo</span><p>Estudio de suelos y laderas con inspección posterior al 9 de octubre; diseño bajo el Reglamento Estructural Panameño para la zona sísmica de Azuero; revisión por un segundo ingeniero independiente; sistema liviano para cabañas de un nivel; protocolo de emergencia del conjunto.</p></div>
+      <div class="fact"><span class="k">Estructura certificada</span><p>Supervisión de obra independiente con informes trimestrales; ensayos de concreto y acero en laboratorio; expediente de permisos; seguro todo riesgo con cobertura de terremoto; garantía estructural por escrito; certificación EDGE opcional.</p></div>
+      <div class="fact"><span class="k">Agua</span><p>Estudio hidrogeológico y pozo con concesión de MiAMBIENTE; captación de lluvia y cisterna por cabaña para la estación seca; tanque comunitario con bombeo solar; potabilización; planta de tratamiento con reúso para riego; equipos de bajo consumo y medidor por cabaña.</p></div>
+    </div>
+    <div class="two">
+      <p class="note"><b>Se puede decir:</b> "Vista Kaelo se diseña bajo la norma estructural de Panamá para la zona sísmica de Azuero, con revisión independiente y un plan de agua propio. El expediente técnico está disponible para cada comprador." Solo cuando la carta del ingeniero y el plan de agua existan por escrito.</p>
+      <p class="note"><b>No se dice:</b> "antisísmico", "a prueba de terremotos", "agua garantizada" ni cifras de autonomía sin estudio. Lo que no esté construido se presenta como planificado.</p>
+    </div>
+  </div>
+</section>
+
+<section id="programa-resort">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Opción de inversión · propuesta</p><h2>Programa Resort Kaelo: la cabaña se alquila cuando el dueño no está</h2>
+      <p class="lead muted">La administración del desarrollo opera las cabañas desocupadas como hospedaje tipo resort. El propietario recibe un porcentaje de la renta neta que genera su propia cabaña mientras no la usa. Convierte la compra en una decisión de uso y de inversión a la vez, sin prometer rentabilidad.</p></div>
+    <div class="steps">
+      <div class="step"><small>Paso 1</small><b>Inscripción</b><span>Contrato de administración individual por cabaña, con el mobiliario estándar Kaelo. Opcional; salida con 90 días de aviso.</span></div>
+      <div class="step"><small>Paso 2</small><b>Operación</b><span>El operador del resort gestiona reservas, plataformas, recepción, limpieza, lavandería y mantenimiento.</span></div>
+      <div class="step"><small>Paso 3</small><b>Uso del dueño</b><span>Calendario del propietario para bloquear sus fechas según la modalidad elegida.</span></div>
+      <div class="step"><small>Paso 4</small><b>Liquidación</b><span>Pago mensual con estado de cuenta: noches vendidas, tarifa media, gastos y participación.</span></div>
+    </div>
+    <div class="two">
+      <div class="stack" style="gap:1rem">
+        <h3>Dos modalidades</h3>
+        <div class="tbl"><table>
+          <thead><tr><th>Modalidad</th><th>Uso del propietario</th><th class="r">Renta neta al dueño</th></tr></thead>
+          <tbody>
+            <tr><td><b>Resort</b></td><td>Disponible todo el año; hasta 30 noches propias, 10 en temporada alta (dic.–abr.)</td><td class="r">60%</td></tr>
+            <tr><td><b>Flexible</b></td><td>Uso libre con 30 días de aviso, respetando reservas confirmadas</td><td class="r">50%</td></tr>
+          </tbody></table></div>
+        <p class="note">Renta neta: ingreso por noches vendidas menos comisiones de plataformas, limpieza y lavandería, insumos, mantenimiento, cuota de PH y seguro. El resto (40–50%) cubre la operación del resort: personal, recepción, venta directa y margen del operador.</p>
+      </div>
+      <div class="stack" style="gap:1rem">
+        <h3>Escenario ilustrativo · B1 en Modalidad Resort</h3>
+        <div class="tbl"><table><tbody>
+          <tr><td>Ingreso bruto anual (referencia: promedio por anuncio en Playa Venao)</td><td class="r">US$28.375</td></tr>
+          <tr><td>Comisiones de plataformas (~15%)</td><td class="r">−4.256</td></tr>
+          <tr><td>Limpieza, insumos, servicios y mantenimiento (~20%)</td><td class="r">−5.675</td></tr>
+          <tr><td>Cuota de PH y seguro</td><td class="r">−4.200</td></tr>
+          <tr><td><b>Renta neta</b></td><td class="r"><b>14.244</b></td></tr>
+          <tr><td>Propietario (60%)</td><td class="r">8.546</td></tr>
+          <tr><td>Operación del resort (40%)</td><td class="r">5.698</td></tr>
+        </tbody></table></div>
+        <p class="note">Uso interno, no es una proyección ni se muestra a compradores. La referencia de AirROI (73 anuncios, 34% de ocupación, US$282 por noche, nov. 2025–oct. 2026) es anterior al efecto completo del sismo. Antes de impuestos: el alquiler turístico paga impuesto de hospedaje y está propuesto un impuesto del 15%. Sobre una B1 en preventa (US$256.465) equivale a cerca de 3,3% bruto, en línea con el rango de 3,5–4% estimado en Scope.</p>
+      </div>
+    </div>
+    <div class="two">
+      <div class="qgroup"><h3>Por qué suma a la venta</h3>
+        <ol>
+          <li>Responde la pregunta del perfil 1 (semirresidente): "¿qué pasa con mi casa cuando no estoy?".</li>
+          <li>Da al perfil 2 (inversionista latinoamericano) una razón de inversión sin prometer retornos.</li>
+          <li>Iguala la oferta de la reventa con renta (Blue Venao) con un producto nuevo y gestionado.</li>
+          <li>La ocupación de huéspedes sostiene la casa club, el wellness y la recepción, y baja la cuota de todos.</li>
+          <li>Es la base del Plan Renta Kaelo: la misma operación, con la opción de abonar la participación al saldo.</li>
+        </ol></div>
+      <div class="qgroup"><h3>Lo que hay que resolver antes de ofrecerlo</h3>
+        <ol>
+          <li>Operador: Dekel como administrador o un operador hotelero tercero, con contrato y estándares.</li>
+          <li>Licencias de alquiler turístico ante la ATP y el municipio, y el régimen de impuestos de hospedaje.</li>
+          <li>Reglamento de PH que permita el alquiler corto y defina convivencia entre dueños y huéspedes.</li>
+          <li>Revisión legal: contrato individual por cabaña, sin rendimiento garantizado ni fondo común, para no constituir una oferta de valores.</li>
+          <li>Mobiliario estándar obligatorio y seguro de responsabilidad para huéspedes.</li>
+          <li>Mínimo de unas 12 cabañas inscritas para que la operación sea viable.</li>
+        </ol></div>
+    </div>
+    <div class="two">
+      <p class="note"><b>Se puede decir:</b> "Programa opcional de alquiler gestionado por el resort. Usted recibe el 60% o el 50% de la renta neta que genera su cabaña cuando no la usa, con estado de cuenta mensual."</p>
+      <p class="note"><b>No se dice:</b> "dividendos", "rentabilidad garantizada", "la cabaña se paga sola" ni cifras de ingreso por cabaña. Siempre se aclara que la renta depende de la demanda y que el programa empieza con la entrega.</p>
+    </div>
+  </div>
+</section>
+
+<figure class="band" style="margin:0">
+  <img src="img/masterplan.jpg" alt="Masterplan revisado de Vista Kaelo con 50 cabañas" loading="lazy" style="object-fit:contain;background:var(--cal-2)">
+  <figcaption class="cap">Masterplan revisado · 50 cabañas (octubre de 2026)</figcaption>
+</figure>
+
+<section id="ruta">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Hoja de ruta</p><h2>Del rescate a la entrega</h2></div>
+    <div class="road">
+      <div class="ri"><span class="when">72 horas</span><b>Detener la pérdida</b><ul><li>Dominio, página provisional, correo, azuerohills.com, links de Instagram, contacto único</li></ul></div>
+      <div class="ri"><span class="when">Diciembre de 2026</span><b>Ordenar la casa y preparar enero</b><ul><li>Ventas de Friends &amp; Family con el material del data room</li><li>Matriz de roles con Makaya; correo de Dekel a dueños de Azuero Hills y Blue Venao</li><li>Kit de brokers, reserva de Live and Invest y ACOBIR</li><li>Elegir el CRM; carta del ingeniero y plan de agua; decisión sobre el contrato</li><li>Sin campañas comerciales locales en Venao</li></ul></div>
+      <div class="ri"><span class="when">Enero de 2027</span><b>Apertura de la venta pública</b><ul><li>Landing con medición desde el 4 de enero; pauta en Search y Meta</li><li>Live and Invest in Panama (20–22) y tour del Pacífico (24–28)</li><li>Golden Hour en el terreno (propuesto para el 30); ACOBIR; dron y video de la vista real</li></ul></div>
+      <div class="ri"><span class="when">Febrero y marzo de 2027</span><b>Sitio nuevo y sistema en marcha</b><ul><li>Revisión de 60 días y decisión de Q2 al día 90 (3 de abril); 5 reservas como meta</li><li>Sitio en español e inglés; Centro de confianza revisado por abogado</li><li>CRM, playbook y tablero funcionando; inicio de la pauta internacional</li></ul></div>
+      <div class="ri"><span class="when">2027</span><b>Lanzamiento internacional</b><ul><li>Dos roadshows en Israel, muestra en Canadá, webinars mensuales</li><li>Construcción y apertura de la cabaña modelo en el último trimestre</li><li>Meta: 19 reservas al cierre del año</li></ul></div>
+      <div class="ri"><span class="when">Primer semestre de 2028</span><b>28 para empezar</b><ul><li>Empuje de brokers, avisos de subida de precio, ferias de enero</li><li>Si hay menos de 18 reservas en marzo, decisión sobre una fase reducida</li></ul></div>
+      <div class="ri"><span class="when">Tercer trimestre de 2028</span><b>Inicio de obra</b><ul><li>Ceremonia, contenido de obra, siguiente fase de precio</li></ul></div>
+      <div class="ri" style="padding-bottom:0"><span class="when">Tercer trimestre de 2030</span><b>Entrega estimada</b><ul><li>Escrituración, trámite de residencia, programa de renta, referidos de propietarios</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="decisiones">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Para Dekel y Makaya</p><h2>Trece decisiones, en orden de urgencia</h2></div>
+    <ol class="dec">
+      <li><div><b>Rescatar la presencia digital esta semana</b><span>Dominio, correo, azuerohills.com, links y un solo contacto.</span></div></li>
+      <li><div><b>Reequilibrar el contrato y crear el fideicomiso</b><span>Cláusulas 5.ª, 7.ª, 8.ª, 13.ª, 14.ª y 22.ª, más la del ITBI. Ninguna herramienta compensa un contrato que el abogado del comprador desaconseja.</span></div></li>
+      <li><div><b>Publicar los datos que faltan</b><span>Inspección tras el sismo, sistema estructural e ingeniero, fuente de agua, estado del título y del permiso ambiental.</span></div></li>
+      <li><div><b>Aprobar el presupuesto</b><span>US$75k para 2027, con Q1 de US$22k.</span></div></li>
+      <li><div><b>Firmar la matriz de roles con Makaya</b><span>Makaya como master broker, programa de brokers, comisiones por tramos y retainer.</span></div></li>
+      <li><div><b>Adoptar la grilla de precio por unidad</b><span>Tipología × ubicación × fase, con subidas por ritmo de ventas.</span></div></li>
+      <li><div><b>Definir la reserva</b><span>El plan de pagos ya está confirmado (10/10/10/70 y 20/10/10/60 en F&amp;F). Falta la reserva reembolsable 15 días y el descuento por contado.</span></div></li>
+      <li><div><b>Unificar la marca</b><span>Vista Kaelo, cabañas, un masterplan de 50, renders fieles a la vista y los acabados.</span></div></li>
+      <li><div><b>Construir el sitio nuevo</b><span>Español e inglés, con disponibilidad y precios a la vista.</span></div></li>
+      <li><div><b>Elegir el CRM y armar el equipo</b><span>Con un asesor que hable hebreo.</span></div></li>
+      <li><div><b>Comprometer la cabaña modelo para 2027</b><span>Antes de llegar a las 28 reservas.</span></div></li>
+      <li><div><b>Validar con abogados</b><span>Residencia, referidos, comisiones a extranjeros y el Centro de confianza antes de publicarlos.</span></div></li>
+      <li><div><b>Lanzar el Programa Resort Kaelo y estudiar el Plan Renta</b><span>Definir operador, licencias, reglamento de PH y contrato de administración; empezar por el Programa Resort (alquiler sin financiamiento) y validar después el Plan Renta con el banco.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Pendiente</p><h2>Lo que necesitamos saber</h2>
+      <p class="lead muted">Respuestas que solo Dekel y Makaya pueden dar. Sin ellas, varias piezas del plan no se pueden publicar.</p></div>
+    <div class="two">
+      <div class="qgroup"><h3>Producto y riesgo</h3><ol>
+        <li>¿Qué inspección se hizo en el terreno tras el sismo del 9 de octubre?</li>
+        <li>¿Qué sistema estructural usan las casas y quién es el ingeniero responsable?</li>
+        <li>¿De dónde viene el agua, con qué caudal y qué almacenamiento?</li>
+        <li>¿En qué estado está el estudio de impacto ambiental?</li>
+        <li>¿Cuál es la distancia real en auto a la playa de Venao?</li>
+        <li>¿Cómo quedó la vía de acceso y el puente del río Oria?</li>
+      </ol></div>
+      <div class="qgroup"><h3>Legal</h3><ol>
+        <li>¿Qué margen hay para negociar el contrato?</li>
+        <li>¿El contrato traslada el ITBI al comprador?</li>
+        <li>¿Migración acepta la promesa de compraventa o solo la escritura para la residencia? ¿Cuenta el FF&amp;E?</li>
+        <li>¿El reglamento de la comunidad permitirá el alquiler corto?</li>
+        <li>¿Cuántas preventas exige el banco para el crédito de obra, ahora que son 50 cabañas?</li>
+      </ol></div>
+      <div class="qgroup"><h3>Comercial</h3><ol>
+        <li>¿Cuál es el retainer de Makaya y cómo se pagan las comisiones?</li>
+        <li>¿Quién operaría la plataforma de alquiler del Plan Renta?</li>
+        <li>¿Makaya tiene exclusividad y licencia de corredor?</li>
+        <li>¿Cuántos propietarios tiene Blue Venao y se los puede contactar?</li>
+        <li>¿Cómo convive Vista Kaelo con los tres proyectos de playa de Dekel?</li>
+        <li>¿Cuál es el inventario por zona de precio y qué pasará con la zona norte del masterplan?</li>
+      </ol></div>
+      <div class="qgroup"><h3>Digital</h3><ol>
+        <li>¿Quién tiene el acceso al dominio y por qué se cayó el hosting?</li>
+        <li>¿Funciona el correo info@vistakaelo.com? ¿Se perdieron consultas?</li>
+        <li>¿Quién controla las dos cuentas de Instagram?</li>
+        <li>¿Qué WhatsApp y qué correo serán los oficiales?</li>
+        <li>¿Hay bases de leads anteriores que se puedan recuperar?</li>
+      </ol></div>
+    </div>
+  </div>
+</section>
+
+<section id="inversion" style="border-bottom:0">
+  <div class="wrap stack">
+    <div class="head" style="margin:0"><p class="eyebrow">Inversión comercial total</p><h2>Lo que cuesta vender las 50 cabañas</h2></div>
+    <p class="note" style="border-left:4px solid var(--ocre);font-size:1rem;max-width:72ch"><b>Importante: estos presupuestos son recomendaciones.</b> Los montos de campañas, anuncios, pauta, marketing digital y eventos están calculados según el tipo de proyecto que se comercializa. No hay nada escrito en piedra: cada monto y su reparto se pueden modificar.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Concepto</th><th class="r">US$</th><th>Nota</th></tr></thead>
+      <tbody>
+        <tr><td>Marketing 2027 · Vista Kaelo</td><td class="r">75.000</td><td>Pauta, contenido, eventos e infraestructura digital</td></tr>
+        <tr><td>Director General de Marketing y Ventas</td><td class="r">36.000–48.000</td><td>US$3.000 a 4.000 al mes, un solo cargo</td></tr>
+        <tr><td>Gerente Comercial</td><td class="r">21.600</td><td>Control del embudo de Kaelo; más bonos por resultado</td></tr>
+        <tr><td>Implementación del CRM</td><td class="r">5.000–15.000</td><td>Única vez; no estaba en el presupuesto de marketing</td></tr>
+        <tr><td>Comisiones</td><td class="r">hasta ~621.000</td><td>5% sobre ~US$12,4M si todas las ventas pagan comisión; confirmar si ya están en los costos de cierre del plan de negocio</td></tr>
+        <tr><td>Créditos de referido</td><td class="r">~45.000</td><td>US$5.000 por venta referida, en especie</td></tr>
+        <tr><td>Retainer de Makaya</td><td class="r">Por definir</td><td>Se propone tomarlo como anticipo de comisiones</td></tr>
+        <tr><td>Cabaña modelo y sala de ventas</td><td class="r">Obra</td><td>Inversión de construcción, no de marketing</td></tr>
+      </tbody></table></div>
+    <p class="note">Para comparar: una sola cabaña Tipo A en preventa vale unos US$207k.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Documentos de trabajo:</b> Fase 0 Foresight · Fase 1 Scope, auditoría y estrategia · Fase 2 Site, ecosistema digital · Fase 3 Synergy, marketing 360 · Fase 4 System, CRM, ventas y KPIs · Dirección Comercial · Plan Comercial 2027 · Respuestas para la reunión del 3 de diciembre. Cada uno contiene las fuentes, las tablas completas y las marcas de verificación.</p>
+    <p><b>Actualización del 2 de diciembre de 2026:</b> incorpora la presentación comercial y la presentación interna de Vista Kaelo y la verificación de perfiles de comprador con fuentes públicas de 2025–2026.</p>
+    <p>Las cifras de mercado, costos, conversiones y rendimientos son estimaciones de la consultoría salvo que se indique otra fuente, y deben confirmarse con cotizaciones y con los datos de los primeros 90 días. Este informe no es asesoría legal, fiscal ni migratoria: los temas de contrato, residencia, impuestos y comisiones deben revisarse con un abogado panameño. Las imágenes del proyecto son renders ilustrativos.</p>
+    <p><b>Presupuestos:</b> los montos de campañas, anuncios, pauta, marketing digital y eventos son recomendaciones según el tipo de proyecto y se pueden modificar.</p>
+  </div>
+</footer>
