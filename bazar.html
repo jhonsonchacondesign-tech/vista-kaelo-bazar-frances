@@ -241,6 +241,19 @@ footer .wrap{display:grid;gap:1rem}
 .qa .refs a{color:var(--mar)}
 @media (max-width:640px){.qa .body{padding-left:0}.qa summary{grid-template-columns:2.2rem 1fr 1.2rem}}
 @media print{.qa details>*{display:block}.qa-tools{display:none}}
+
+/* Video para inquilinos: grande, debajo del menú */
+#video-inquilinos{padding-block:clamp(2.2rem,4vw,3.4rem) clamp(2.6rem,5vw,4rem)}
+#video-inquilinos .head{margin-bottom:1.4rem}
+#video-inquilinos video{width:100%;aspect-ratio:16/9;border-radius:18px;background:#111;display:block;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#video-inquilinos .vfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem;margin-top:1.2rem}
+#video-inquilinos ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.35rem .5rem;font-size:.88rem;counter-reset:c;max-width:860px}
+#video-inquilinos ol li{counter-increment:c;opacity:.78}
+#video-inquilinos ol li::before{content:counter(c) ". ";opacity:.7}
+#video-inquilinos ol li:not(:last-child)::after{content:" ·";opacity:.5}
+#video-inquilinos .vlinks{display:flex;flex-wrap:wrap;gap:.6rem}
+#video-inquilinos .vlinks a{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;border-radius:999px;padding:.7rem 1.2rem;text-decoration:none;border:2px solid var(--terracota);color:var(--terracota)}
+#video-inquilinos .vlinks a.main{background:var(--terracota);color:#fff}
 </style>
 
 <header class="hero bz-hero">
@@ -258,6 +271,7 @@ footer .wrap{display:grid;gap:1rem}
 
 <nav class="toc" aria-label="Capítulos">
   <div class="wrap">
+    <a href="#video-inquilinos">Video</a>
     <a href="#resumen">Resumen</a>
     <a href="#respuestas">Respuestas</a>
     <a href="#mercado">Mercado</a>
@@ -275,6 +289,17 @@ footer .wrap{display:grid;gap:1rem}
 </nav>
 
 <main>
+<section id="video-inquilinos">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Video para futuros inquilinos · 2 min 21 s</p><h2>Todo lo que un inquilino necesita para decidir</h2></div>
+    <video controls preload="metadata" playsinline poster="img/bazar-inquilinos-es.jpg"><source src="video/bazar-inquilinos-es.mp4" type="video/mp4">Su navegador no reproduce video.</video>
+    <div class="vfoot">
+      <ol><li>Historia desde 1858</li><li>Ubicación y dos frentes</li><li>Mercado y tráfico esperado</li><li>Hotel de 4★ arriba</li><li>38 espacios y el plano</li><li>Mezcla curada</li><li>8 beneficios para el inquilino</li><li>Renta de referencia</li><li>Calendario 2027</li><li>Agende su recorrido</li></ol>
+      <div class="vlinks"><a class="main" href="bazar-video.html">▶ Versión interactiva por capítulos</a><a href="bazar-video-en.html">English version</a></div>
+    </div>
+  </div>
+</section>
+
 <section id="resumen">
   <div class="wrap">
     <p class="eyebrow">Veredicto</p>

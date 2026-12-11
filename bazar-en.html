@@ -14,6 +14,19 @@
 .bz-hero{min-height:min(70vh,620px)}
 .pillars{margin-top:.4rem}
 .funnel .fn i{min-width:2rem}
+
+/* Video para inquilinos: grande, debajo del menú */
+#video-inquilinos{padding-block:clamp(2.2rem,4vw,3.4rem) clamp(2.6rem,5vw,4rem)}
+#video-inquilinos .head{margin-bottom:1.4rem}
+#video-inquilinos video{width:100%;aspect-ratio:16/9;border-radius:18px;background:#111;display:block;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#video-inquilinos .vfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem 2rem;margin-top:1.2rem}
+#video-inquilinos ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.35rem .5rem;font-size:.88rem;counter-reset:c;max-width:860px}
+#video-inquilinos ol li{counter-increment:c;opacity:.78}
+#video-inquilinos ol li::before{content:counter(c) ". ";opacity:.7}
+#video-inquilinos ol li:not(:last-child)::after{content:" ·";opacity:.5}
+#video-inquilinos .vlinks{display:flex;flex-wrap:wrap;gap:.6rem}
+#video-inquilinos .vlinks a{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;border-radius:999px;padding:.7rem 1.2rem;text-decoration:none;border:2px solid var(--terracota);color:var(--terracota)}
+#video-inquilinos .vlinks a.main{background:var(--terracota);color:#fff}
 </style>
 <title>Bazar Francés · Report</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -263,6 +276,7 @@ footer .wrap{display:grid;gap:1rem}
 
 <nav class="toc" aria-label="Chapters">
   <div class="wrap">
+    <a href="#video-inquilinos">Video</a>
     <a href="#resumen">Summary</a>
     <a href="#respuestas">Quick answers</a>
     <a href="#mercado">Market</a>
@@ -280,6 +294,17 @@ footer .wrap{display:grid;gap:1rem}
 </nav>
 
 <main>
+<section id="video-inquilinos">
+  <div class="wrap">
+    <div class="head"><p class="eyebrow">Video for future tenants · 2 min 12 s</p><h2>Everything a tenant needs to decide</h2></div>
+    <video controls preload="metadata" playsinline poster="img/bazar-inquilinos-en.jpg"><source src="video/bazar-inquilinos-en.mp4" type="video/mp4">Your browser does not play video.</video>
+    <div class="vfoot">
+      <ol><li>History since 1858</li><li>Location and two frontages</li><li>Market and expected traffic</li><li>4★ hotel upstairs</li><li>38 spaces and the floor plan</li><li>Curated mix</li><li>8 tenant benefits</li><li>Reference rent</li><li>2027 timeline</li><li>Book your tour</li></ol>
+      <div class="vlinks"><a class="main" href="bazar-video-en.html">▶ Interactive version by chapter</a><a href="bazar-video.html">Versión en español</a></div>
+    </div>
+  </div>
+</section>
+
 <section id="resumen">
   <div class="wrap">
     <p class="eyebrow">Verdict</p>
